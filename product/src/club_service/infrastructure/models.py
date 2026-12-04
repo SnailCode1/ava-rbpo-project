@@ -1,9 +1,10 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Enum,
     ForeignKey,
@@ -96,6 +97,7 @@ class Membership(Base):
             "remaining_visits IS NULL OR remaining_visits >= 0",
             name="remaining_visits_nonnegative",
         ),
+        CheckConstraint("remaining_freeze_days >= 0", name="remaining_freeze_days_nonnegative"),
         Index("ix_memberships_user_status_expires", "user_id", "status", "expires_at"),
     )
 
@@ -105,6 +107,7 @@ class Membership(Base):
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     remaining_visits: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    remaining_freeze_days: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     status: Mapped[MembershipStatus] = mapped_column(
         Enum(
             MembershipStatus,
@@ -124,6 +127,19 @@ class Membership(Base):
     user: Mapped[User] = relationship(back_populates="memberships")
     plan: Mapped[MembershipPlan] = relationship(back_populates="memberships")
     visits: Mapped[list["Visit"]] = relationship(back_populates="membership")
+
+
+class MembershipFreeze(Base):
+    __tablename__ = "membership_freezes"
+    __table_args__ = (
+        CheckConstraint("ends_on > starts_on", name="valid_date_range"),
+        Index("ix_membership_freezes_membership_dates", "membership_id", "starts_on", "ends_on"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    membership_id: Mapped[int] = mapped_column(ForeignKey("memberships.id", ondelete="RESTRICT"))
+    starts_on: Mapped[date] = mapped_column(Date)
+    ends_on: Mapped[date] = mapped_column(Date)
 
 
 class Visit(Base):

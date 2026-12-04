@@ -6,12 +6,14 @@ from sqlalchemy.orm import Session
 
 from club_service.core.errors import ConflictError, NotFoundError
 from club_service.infrastructure.models import Visit
+from club_service.repositories.freezes import is_membership_frozen
 from club_service.repositories.memberships import get_current_membership
 from club_service.repositories.users import get_user_by_id
 from club_service.repositories.visits import (
     get_visit_by_idempotency_key,
     list_visits_for_user,
 )
+from club_service.services.memberships import lock_active_client
 
 
 def _ensure_same_operation(visit: Visit, user_id: int) -> Visit:
@@ -30,18 +32,18 @@ def register_visit(
     if existing is not None:
         return _ensure_same_operation(existing, user_id)
 
-    user = get_user_by_id(session, user_id)
-    if user is None or not user.is_active:
-        raise NotFoundError("Active user not found")
+    lock_active_client(session, user_id)
+    existing = get_visit_by_idempotency_key(session, idempotency_key)
+    if existing is not None:
+        return _ensure_same_operation(existing, user_id)
 
     now = datetime.now(UTC)
     membership = get_current_membership(session, user_id, now, for_update=True)
     if membership is None:
         raise ConflictError("User does not have a valid active membership")
 
-    existing = get_visit_by_idempotency_key(session, idempotency_key)
-    if existing is not None:
-        return _ensure_same_operation(existing, user_id)
+    if is_membership_frozen(session, membership.id, now.date()):
+        raise ConflictError("Membership is frozen")
     if membership.remaining_visits is not None:
         if membership.remaining_visits <= 0:
             raise ConflictError("Membership has no remaining visits")
@@ -62,7 +64,6 @@ def register_visit(
         if existing is not None:
             return _ensure_same_operation(existing, user_id)
         raise ConflictError("Could not register visit") from error
-    session.refresh(visit)
     return visit
 
 

@@ -21,7 +21,7 @@ def get_current_membership(
             Membership.user_id == user_id,
             Membership.status == MembershipStatus.ACTIVE,
             Membership.starts_at <= now,
-            Membership.expires_at >= now,
+            Membership.expires_at > now,
         )
         .order_by(Membership.expires_at.desc())
         .limit(1)
