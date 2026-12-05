@@ -5,9 +5,13 @@ from sqlalchemy.orm import Session
 from club_service.core.errors import ConflictError, NotFoundError
 from club_service.domain.enums import MembershipStatus, UserRole
 from club_service.infrastructure.models import Membership, User
-from club_service.repositories.memberships import get_current_membership
+from club_service.repositories.memberships import get_current_membership, get_latest_paid_membership
 from club_service.repositories.plans import get_plan_by_id
 from club_service.repositories.users import get_user_by_id
+
+
+def as_utc(value: datetime) -> datetime:
+    return value.replace(tzinfo=value.tzinfo or UTC).astimezone(UTC)
 
 
 def lock_active_client(session: Session, user_id: int) -> User:
@@ -25,21 +29,45 @@ def issue_membership(session: Session, user_id: int, plan_id: int) -> Membership
     plan = get_plan_by_id(session, plan_id)
     if plan is None or not plan.is_active:
         raise NotFoundError("Active membership plan not found")
-    if get_current_membership(session, user_id, now) is not None:
-        raise ConflictError("User already has an active membership")
+    if get_latest_paid_membership(session, user_id, now) is not None:
+        raise ConflictError("User already has an active or scheduled membership")
 
-    membership = Membership(
+    membership = new_membership(
         user=user,
-        plan=plan,
+        plan_id=plan.id,
         starts_at=now,
-        expires_at=now + timedelta(days=plan.duration_days),
-        remaining_visits=plan.visits_limit,
-        remaining_freeze_days=plan.freeze_days_limit,
-        status=MembershipStatus.ACTIVE,
+        duration_days=plan.duration_days,
+        visits_limit=plan.visits_limit,
+        freeze_days_limit=plan.freeze_days_limit,
     )
+    membership.plan = plan
     session.add(membership)
     session.commit()
     return membership
+
+
+def new_membership(
+    *,
+    user: User,
+    plan_id: int,
+    starts_at: datetime,
+    duration_days: int,
+    visits_limit: int | None,
+    freeze_days_limit: int,
+) -> Membership:
+    try:
+        expires_at = starts_at + timedelta(days=duration_days)
+    except OverflowError as error:
+        raise ConflictError("The membership term exceeds the supported date range") from error
+    return Membership(
+        user=user,
+        plan_id=plan_id,
+        starts_at=starts_at,
+        expires_at=expires_at,
+        remaining_visits=visits_limit,
+        remaining_freeze_days=freeze_days_limit,
+        status=MembershipStatus.ACTIVE,
+    )
 
 
 def get_my_membership(session: Session, user_id: int) -> Membership:

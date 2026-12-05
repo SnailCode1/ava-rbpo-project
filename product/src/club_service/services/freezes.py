@@ -5,8 +5,8 @@ from sqlalchemy.orm import Session
 from club_service.core.errors import ConflictError
 from club_service.infrastructure.models import MembershipFreeze
 from club_service.repositories.freezes import has_overlapping_freeze
-from club_service.repositories.memberships import get_current_membership
-from club_service.services.memberships import lock_active_client
+from club_service.repositories.memberships import get_current_membership, list_future_memberships
+from club_service.services.memberships import as_utc, lock_active_client
 
 
 def freeze_membership(
@@ -23,8 +23,7 @@ def freeze_membership(
         raise ConflictError("User does not have a valid active membership")
 
     freeze_start = datetime.combine(starts_on, time.min, tzinfo=UTC)
-    expiry = membership.expires_at
-    expiry = expiry.replace(tzinfo=expiry.tzinfo or UTC).astimezone(UTC)
+    expiry = as_utc(membership.expires_at)
     if not now <= freeze_start < expiry:
         raise ConflictError("The freeze must start in the future within the membership term")
     if days > membership.remaining_freeze_days:
@@ -37,8 +36,18 @@ def freeze_membership(
         starts_on=starts_on,
         ends_on=ends_on,
     )
+    extension = timedelta(days=days)
+    future_memberships = list_future_memberships(session, user_id, now)
+    try:
+        membership.expires_at = expiry + extension
+        for future in future_memberships:
+            future.starts_at = as_utc(future.starts_at) + extension
+            future.expires_at = as_utc(future.expires_at) + extension
+    except OverflowError as error:
+        raise ConflictError(
+            "The freeze moves a membership beyond the supported date range"
+        ) from error
     membership.remaining_freeze_days -= days
-    membership.expires_at = expiry + timedelta(days=days)
     session.add(freeze)
     session.commit()
     return freeze

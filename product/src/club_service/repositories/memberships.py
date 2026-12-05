@@ -29,3 +29,28 @@ def get_current_membership(
     if for_update:
         statement = statement.with_for_update(of=Membership)
     return session.scalar(statement)
+
+
+def get_latest_paid_membership(session: Session, user_id: int, now: datetime) -> Membership | None:
+    return session.scalar(
+        select(Membership)
+        .where(
+            Membership.user_id == user_id,
+            Membership.status == MembershipStatus.ACTIVE,
+            Membership.expires_at > now,
+        )
+        .order_by(Membership.expires_at.desc())
+        .limit(1)
+    )
+
+
+def list_future_memberships(session: Session, user_id: int, now: datetime) -> list[Membership]:
+    return list(
+        session.scalars(
+            select(Membership).where(
+                Membership.user_id == user_id,
+                Membership.status == MembershipStatus.ACTIVE,
+                Membership.starts_at > now,
+            )
+        )
+    )
