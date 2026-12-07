@@ -1,6 +1,6 @@
 # AVA Club Service
 
-Базовый проект серверной части системы управления спортивным клубом.
+Серверная часть системы клубного членства спортзала.
 
 ## Требования
 
@@ -9,13 +9,27 @@
 
 ## Локальный запуск
 
+macOS и Linux:
+
+```bash
+cd product
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+cp .env.example .env
+python -m dotenv -f .env run -- alembic upgrade head
+uvicorn club_service.main:app --reload --env-file .env
+```
+
+Windows PowerShell:
+
 ```powershell
 cd product
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 cp .env.example .env
-alembic upgrade head
+python -m dotenv -f .env run -- alembic upgrade head
 uvicorn club_service.main:app --reload --env-file .env
 ```
 
@@ -30,7 +44,9 @@ uvicorn club_service.main:app --reload --env-file .env
 - `http://127.0.0.1:8000/redoc` - ReDoc.
 
 
-Настройки читаются из переменных окружения. Пример находится в `.env.example`.
+Приложение, миграции и CLI читают настройки из окружения процесса. Команды выше
+загружают их из `.env`. Вне режима `APP_ENV=local` требуется собственный
+`JWT_SECRET_KEY` длиной от 32 байт.
 
 ## Проверки
 
@@ -51,12 +67,32 @@ pytest -m postgresql
 
 После применения миграций создайте администратора и сотрудника:
 
-```powershell
-python -m club_service.cli create-admin --email admin@example.com
-python -m club_service.cli create-employee --email employee@example.com
+```text
+python -m dotenv -f .env run -- python -m club_service.cli create-admin --email admin@example.com
+python -m dotenv -f .env run -- python -m club_service.cli create-employee --email employee@example.com
 ```
 
 Обе команды безопасно запрашивают пароль без отображения в консоли.
+
+## Проверка сценариев через Swagger UI
+
+1. Администратор создаёт тариф через `POST /api/v1/membership-plans`. Через
+   `GET /api/v1/admin/membership-plans` он видит и активные, и отключённые тарифы.
+   `PATCH /api/v1/membership-plans/{plan_id}` меняет параметры или деактивирует тариф.
+2. Клиент отправляет `POST /api/v1/membership-requests` с идентификатором тарифа
+   и UUID в `idempotency_key`. Для повтора того же запроса используется тот же UUID.
+   Свои заявки клиент видит через `GET /api/v1/membership-requests/me`.
+3. Сотрудник находит заявку через `GET /api/v1/users/{user_id}/membership-requests`
+   и после проверки оплаты подтверждает её через
+   `POST /api/v1/membership-requests/{request_id}/confirm`. При продлении новый
+   оплаченный период начинается после последнего действующего или запланированного.
+4. Клиент просматривает действующий абонемент в `GET /api/v1/memberships/me`
+   и может заморозить его через `POST /api/v1/memberships/me/freezes`. Укажите
+   `starts_on` и `ends_on` в формате `YYYY-MM-DD` по UTC. Первый день входит
+   в заморозку, последний указывает день возобновления посещений.
+5. Сотрудник видит действующий абонемент через `GET /api/v1/users/{user_id}/membership`
+   и регистрирует визит через `POST /api/v1/visits`. Во время заморозки сервис
+   отклоняет операции регистрации новых посещений.
 
 ## Структура
 
@@ -72,6 +108,3 @@ product/
 │   └── services/         # Прикладные сценарии
 └── tests/                # Автоматические тесты
 ```
-
-Каркас оставляет предметные модули пустыми намеренно: модели пользователей, ролей,
-мероприятий, заявок, абонементов и посещений будут добавляться по мере реализации.

@@ -19,6 +19,7 @@ def test_request_confirmation_issues_once_and_renewal_follows_frozen_term(
     client = user_factory("client@example.com", UserRole.CLIENT)
     other = user_factory("other@example.com", UserRole.CLIENT)
     employee = user_factory("employee@example.com", UserRole.EMPLOYEE)
+    admin = user_factory("admin@example.com", UserRole.ADMIN)
     client_headers = auth_headers(client)
     other_headers = auth_headers(other)
     staff_headers = auth_headers(employee)
@@ -58,10 +59,13 @@ def test_request_confirmation_issues_once_and_renewal_follows_frozen_term(
 
     confirm_path = f"{requests_path}/{pending['id']}/confirm"
     assert api_client.post(confirm_path, headers=client_headers).status_code == 403
-    with session_factory() as session:
-        plan = session.get_one(MembershipPlan, plan_id)
-        plan.visits_limit = 20
-        session.commit()
+    edited = api_client.request(
+        "PATCH",
+        f"/api/v1/membership-plans/{plan_id}",
+        json={"visits_limit": 20},
+        headers=auth_headers(admin),
+    )
+    assert edited.status_code == 200
 
     confirmed = api_client.post(confirm_path, headers=staff_headers)
     assert confirmed.status_code == 200

@@ -92,6 +92,38 @@ def test_invalid_plan_limits_are_rejected(
     assert invalid_visits.status_code == 422
 
 
+def test_admin_edits_and_deactivates_plan(
+    api_client: ApiClient,
+    user_factory: Callable[[str, UserRole], User],
+    auth_headers: Callable[[User], dict[str, str]],
+) -> None:
+    admin = auth_headers(user_factory("admin@example.com", UserRole.ADMIN))
+    employee = auth_headers(user_factory("employee@example.com", UserRole.EMPLOYEE))
+    created = api_client.post("/api/v1/membership-plans", json=PLAN_PAYLOAD, headers=admin)
+    assert created.status_code == 201
+    plan_id = created.json()["id"]
+    path = f"/api/v1/membership-plans/{plan_id}"
+    catalog = "/api/v1/admin/membership-plans"
+
+    denied = api_client.request("PATCH", path, json={"is_active": False}, headers=employee)
+    assert denied.status_code == 403
+    assert api_client.get(catalog, headers=employee).status_code == 403
+    invalid = api_client.request("PATCH", path, json={"duration_days": None}, headers=admin)
+    assert invalid.status_code == 422
+    assert api_client.get(path).json() == created.json()
+
+    updated = api_client.request(
+        "PATCH", path, json={"visits_limit": None, "is_active": False}, headers=admin
+    )
+    assert updated.status_code == 200
+    assert updated.json()["visits_limit"] is None
+    assert updated.json()["is_active"] is False
+    assert updated.json()["duration_days"] == PLAN_PAYLOAD["duration_days"]
+    assert api_client.get(path).status_code == 404
+    assert api_client.get("/api/v1/membership-plans").json() == []
+    assert api_client.get(catalog, headers=admin).json() == [updated.json()]
+
+
 def test_employee_issues_membership_and_client_sees_it(
     api_client: ApiClient,
     session_factory: sessionmaker[Session],
