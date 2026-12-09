@@ -1,0 +1,36 @@
+S06 / SR-09 / T-04 / D-03
+Project commit: 648838526518ad42caf5c03991319e2a547345b8
+Run time (Moscow): 2026-12-09T17:51:37+03:00
+Application source unchanged: 41 Python files match the GitHub snapshot
+Python 3.12.16, FastAPI 0.115.14, Pydantic 2.14.3, SQLAlchemy 2.0.41, HTTPX 0.28.1, SQLite 3.53.1
+Transport: HTTPX ASGITransport, in-process event loop; database: SQLite in memory
+Fixture: staff=employee-s06@example.com, client=client-s06@example.com, user_id=2, plan_id=1, duration_days=30, visits_limit=12
+Initial memberships for client: 0
+POST /api/v1/auth/login (EMPLOYEE): HTTP 200
+
+Negative check: expires_at
+POST /api/v1/memberships {"user_id": 2, "plan_id": 1, "expires_at": "2027-01-01T00:00:00Z"}
+HTTP 422 {"detail":[{"type":"extra_forbidden","loc":["body","expires_at"],"msg":"Extra inputs are not permitted","input":"2027-01-01T00:00:00Z"}]}
+Memberships for client: 0
+PASS
+
+Negative check: remaining_visits
+POST /api/v1/memberships {"user_id": 2, "plan_id": 1, "remaining_visits": 99}
+HTTP 422 {"detail":[{"type":"extra_forbidden","loc":["body","remaining_visits"],"msg":"Extra inputs are not permitted","input":99}]}
+Memberships for client: 0
+PASS
+
+Negative check: status
+POST /api/v1/memberships {"user_id": 2, "plan_id": 1, "status": "CANCELLED"}
+HTTP 422 {"detail":[{"type":"extra_forbidden","loc":["body","status"],"msg":"Extra inputs are not permitted","input":"CANCELLED"}]}
+Memberships for client: 0
+PASS
+
+Positive check: standard issue
+POST /api/v1/memberships {"user_id": 2, "plan_id": 1}
+HTTP 201 {"id":1,"user_id":2,"plan_id":1,"plan_name":"S06 Standard","starts_at":"2026-12-09T14:51:37.231999","expires_at":"2027-01-08T14:51:37.231999","remaining_visits":12,"status":"ACTIVE"}
+Memberships for client: 1
+Persisted row: {"id": 1, "user_id": 2, "plan_id": 1, "starts_at": "2026-12-09T14:51:37.231999", "expires_at": "2027-01-08T14:51:37.231999", "duration_days": 30, "remaining_visits": 12, "status": "ACTIVE"}
+PASS
+
+Result: 4 checks passed (3 negative, 1 positive).
