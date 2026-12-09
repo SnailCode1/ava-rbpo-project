@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: lab-dast training API
+  version: '1.0'
+  description: Изолированный учебный API. Не использовать для внешнего сканирования.
+servers:
+  - url: http://app:8080
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        '200':
+          description: Стенд работает
+  /api/products:
+    get:
+      operationId: getProducts
+      responses:
+        '200':
+          description: Тестовые товары
+  /api/login:
+    post:
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              username: demo
+              password: demo-password
+      responses:
+        '200':
+          description: Выдача демонстрационного токена
+        '401':
+          description: Неверная пара логин-пароль
+  /api/orders:
+    get:
+      operationId: getOrders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Заказы тестового пользователя
+        '401':
+          description: Нет корректного токена
+  /api/debug/config:
+    get:
+      operationId: debugConfig
+      responses:
+        '200':
+          description: В исходной версии раскрывает только искусственные данные
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: demo
+        password:
+          type: string
+          example: demo-password

@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/health",
+    "request_headers": {},
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Wed, 09 Dec 2026 20:37:38 GMT",
+      "Server": "Kestrel",
+      "Content-Length": "15"
+    },
+    "body": "{\"status\":\"ok\"}"
+  },
+  {
+    "path": "/api/orders",
+    "request_headers": {},
+    "status": 401,
+    "response_headers": {
+      "Date": "Wed, 09 Dec 2026 20:37:38 GMT",
+      "Server": "Kestrel",
+      "Content-Length": "0"
+    },
+    "body": ""
+  },
+  {
+    "path": "/api/orders",
+    "request_headers": {
+      "Authorization": "Bearer lab-dast-training-2026"
+    },
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Wed, 09 Dec 2026 20:37:38 GMT",
+      "Server": "Kestrel",
+      "Content-Length": "107"
+    },
+    "body": "[{\"id\":101,\"owner\":\"demo\",\"productId\":1,\"quantity\":2},{\"id\":102,\"owner\":\"demo\",\"productId\":2,\"quantity\":1}]"
+  },
+  {
+    "path": "/api/debug/config",
+    "request_headers": {},
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Date": "Wed, 09 Dec 2026 20:37:38 GMT",
+      "Server": "Kestrel",
+      "Content-Length": "156"
+    },
+    "body": "{\"environment\":\"training-only\",\"internalApi\":\"http://internal.training.invalid/api\",\"infrastructure\":\"sample-private-zone\",\"password\":\"NOT-A-REAL-PASSWORD\"}"
+  }
+]

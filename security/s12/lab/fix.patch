@@ -1,0 +1,13 @@
+diff --git a/src/LabDast.Api/Program.cs b/src/LabDast.Api/Program.cs
+index 17f1ede..31696c4 100644
+--- a/src/LabDast.Api/Program.cs
++++ b/src/LabDast.Api/Program.cs
+@@ -1,7 +1,7 @@
+ var builder = WebApplication.CreateBuilder(args);
+ var app = builder.Build();
+ 
+-const bool AddNosniffHeader = false;
++const bool AddNosniffHeader = true;
+ 
+ app.Use(async (context, next) =>
+ {

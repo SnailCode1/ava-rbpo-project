@@ -1,0 +1,55 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        BUILD_REVISION: ${BUILD_REVISION:-unrecorded}
+    image: lab-dast:local
+    environment:
+      LAB_DAST_DEMO_TOKEN: lab-dast-training-2026
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - isolated_lab
+
+  zap-anon:
+    image: ${ZAP_IMAGE:-zaproxy/zap-stable}
+    profiles: [scan]
+    depends_on: [app]
+    volumes:
+      - ./zap:/zap/wrk:rw
+    working_dir: /zap/wrk
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/plan-anon.yaml"]
+    networks:
+      - isolated_lab
+
+  zap-auth:
+    image: ${ZAP_IMAGE:-zaproxy/zap-stable}
+    profiles: [scan]
+    depends_on: [app]
+    environment:
+      ZAP_AUTH_HEADER: Authorization
+      ZAP_AUTH_HEADER_VALUE: "Bearer lab-dast-training-2026"
+      ZAP_AUTH_HEADER_SITE: "app"
+    volumes:
+      - ./zap:/zap/wrk:rw
+    working_dir: /zap/wrk
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/plan-auth.yaml"]
+    networks:
+      - isolated_lab
+
+  loopback:
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    command: [python, /relay.py]
+    environment:
+      UPSTREAM_PORT: '8080'
+    volumes:
+      - ./loopback_proxy.py:/relay.py:ro
+    ports:
+      - "127.0.0.1:18082:8081"
+    depends_on: [app]
+    networks: [isolated_lab, loopback]
+
+networks:
+  loopback:
+  isolated_lab:
+    internal: true

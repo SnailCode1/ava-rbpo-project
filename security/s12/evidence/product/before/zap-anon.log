@@ -1,0 +1,54 @@
+Found Java version 17.0.21.1
+Available memory: 15545 MB
+Using JVM args: -Xmx3886m
+282 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+348 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+349 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+349 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+350 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Job requestor set name = anon-0
+Job requestor set url = http://app:8000/api/v1/health/live
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = anon-1
+Job requestor set url = http://app:8000/api/v1/health/ready
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = anon-2
+Job requestor set url = http://app:8000/api/v1/membership-plans
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = anon-3
+Job requestor set url = http://app:8000/api/v1/users/me
+Job requestor set method = GET
+Job requestor set responseCode = 401
+Job requestor set name = anon-4
+Job requestor set url = http://app:8000/api/v1/users/1
+Job requestor set method = GET
+Job requestor set responseCode = 401
+Job requestor set name = anon-5
+Job requestor set url = http://app:8000/api/v1/admin/membership-plans
+Job requestor set method = GET
+Job requestor set responseCode = 401
+Job passiveScan-wait set maxDuration = 2
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/reports
+Job report set reportFile = anon.json
+Job report set reportTitle = S12 product anon
+Job report set displayReport = false
+Job requestor started
+Job requestor requesting URL http://app:8000/api/v1/health/live
+Job requestor requesting URL http://app:8000/api/v1/health/ready
+Job requestor requesting URL http://app:8000/api/v1/membership-plans
+Job requestor requesting URL http://app:8000/api/v1/users/me
+Job requestor requesting URL http://app:8000/api/v1/users/1
+Job requestor requesting URL http://app:8000/api/v1/admin/membership-plans
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job report started
+Job report generated report /zap/wrk/reports/anon.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Dec 09, 2026 8:35:10 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.

@@ -1,0 +1,22 @@
+lab:
+  internalOrigin: http://app:8080
+  hostOrigin: http://127.0.0.1:18082
+  includePathRegex: 'http://app:8080/(health|api/.*)'
+  allowedMethods:
+    - GET
+    - POST
+  allowedPaths:
+    - /health
+    - /api/products
+    - /api/login
+    - /api/orders
+    - /api/debug/config
+  auth:
+    type: bearer-training-token
+    demoLogin: demo
+    demoPassword: demo-password
+    demoToken: lab-dast-training-2026
+    anonymousOrdersStatus: 401
+    authenticatedOrdersStatus: 200
+  activeScanningAllowed: false
+  targetRestriction: only-local-isolated-compose

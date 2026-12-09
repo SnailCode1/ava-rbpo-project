@@ -1,0 +1,43 @@
+env:
+  contexts:
+    - name: lab
+      urls:
+        - http://app:8080
+      includePaths:
+        - 'http://app:8080/(health|api/.*)'
+  parameters:
+    failOnError: true
+    failOnWarning: true
+    progressToStdout: true
+    maxDuration: 210
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/openapi.yaml
+      targetUrl: http://app:8080
+      context: lab
+      maxMessages: 20
+  - type: requestor
+    requests:
+      - name: authenticated-health
+        url: http://app:8080/health
+        method: GET
+        responseCode: 200
+      - name: authenticated-orders-allowed
+        url: http://app:8080/api/orders
+        method: GET
+        responseCode: 200
+      - name: authenticated-debug
+        url: http://app:8080/api/debug/config
+        method: GET
+        responseCode: 200
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/reports
+      reportFile: auth.json
+      reportTitle: lab-dast authenticated DAST
+      displayReport: false

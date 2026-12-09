@@ -1,0 +1,13 @@
+8ab623bbad0b4163bbdc58d526857bbb36cdee2b refs/heads/S11
+8ab623bbad0b4163bbdc58d526857bbb36cdee2b refs/heads/S12
+32b9d236ac8551e3469bb05e16230bd53901f64a refs/heads/main
+50f504a9696b4a5f7cdcab641f16306a7c9d2a2c refs/heads/s09-sast-secrets
+32b9d236ac8551e3469bb05e16230bd53901f64a refs/remotes/origin/HEAD
+8ab623bbad0b4163bbdc58d526857bbb36cdee2b refs/remotes/origin/S11
+62156ea38053ea6b0c5d42e9a72274b3d2240d57 refs/remotes/origin/code/initial
+15e98e49d1db91f83c0b16bd1b564fa34678dbca refs/remotes/origin/code/iter-1
+c054c19f286e1e1d0bf56c9cdccff95bcb32c197 refs/remotes/origin/code/iter-2
+6ff73fa5e1110f340a85ee95dcdbcf5bafcbcdf4 refs/remotes/origin/docs-defects-rectification
+32b9d236ac8551e3469bb05e16230bd53901f64a refs/remotes/origin/main
+50f504a9696b4a5f7cdcab641f16306a7c9d2a2c refs/remotes/origin/s09-sast-secrets
+601785f1f6dca84d817ac19175c96f083fd3a28e refs/remotes/origin/s11-sca-sbom

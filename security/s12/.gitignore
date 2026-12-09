@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+lab/**/bin/
+lab/**/obj/
+lab/evidence/
+lab/zap/reports/*
+!lab/zap/reports/.gitkeep

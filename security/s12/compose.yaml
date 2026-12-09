@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: s12
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: s12-local-demo
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d s12]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [isolated]
+  app:
+    image: ${S12_APP_IMAGE:-ava-club-s11:after}
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg://postgres:s12-local-demo@db:5432/s12
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./seed.py:/s12/seed.py:ro
+    networks: [isolated]
+  loopback:
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    command: [python, /relay.py]
+    environment:
+      UPSTREAM_PORT: '8000'
+    volumes:
+      - ./loopback_proxy.py:/relay.py:ro
+    ports:
+      - 127.0.0.1:18083:8081
+    depends_on: [app]
+    networks: [isolated, loopback]
+networks:
+  isolated:
+    internal: true
+  loopback:
