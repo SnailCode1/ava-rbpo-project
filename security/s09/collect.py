@@ -1,5 +1,3 @@
-"""Run from the repository root using the Python environment with product[dev]."""
-
 import argparse
 import hashlib
 import json
@@ -68,8 +66,6 @@ def main():
     common = ['--redact=100', '--no-banner', '--report-format=json']
     run('gitleaks-history', [gitleaks, 'git', '.', '--log-opts=--all --full-history',
                             *common, '--report-path=' + str(output / 'gitleaks-history.json')])
-    # Only Git-tracked and nonignored files; exclude generated evidence to avoid self-scanning.
-    # A snapshot avoids scanning the virtual environment and downloaded executables.
     with tempfile.TemporaryDirectory(prefix='ava-s09-') as snapshot:
         for name in manifest:
             destination = Path(snapshot) / name

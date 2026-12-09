@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\.tools-s09\\dotnet\\dotnet.exe",
+    "test",
+    "NotesApi.slnx",
+    "--no-restore",
+    "--logger",
+    "trx;LogFileName=tests-after.trx",
+    "--results-directory",
+    "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s09\\evidence\\lab"
+  ],
+  "exit_code": 0
+}

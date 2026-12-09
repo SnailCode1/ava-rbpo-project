@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="deee2df6-901e-468f-af46-95278a7a0e55" name="user@WIN-6M2K1SI5G6O 2026-12-09 19:28:27" runUser="WIN-6M2K1SI5G6O\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T19:28:27.8842024+03:00" queuing="2026-12-09T19:28:27.8842025+03:00" start="2026-12-09T19:28:27.1416230+03:00" finish="2026-12-09T19:28:27.8880712+03:00" />
+  <TestSettings name="default" id="56269f68-f996-4bed-b97c-d50b0ca2e653">
+    <Deployment runDeploymentRoot="user_WIN-6M2K1SI5G6O_2026-12-09_19_28_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ec68b777-d495-4250-b3b5-4c844b629fcb" testId="3a2ed406-5223-67e3-cac6-406410252bd6" testName="NotesApi.Tests.NotesTests.Add_Text_With_Apostrophe_Works" computerName="WIN-6M2K1SI5G6O" duration="00:00:00.1936815" startTime="2026-12-09T19:28:27.7068118+03:00" endTime="2026-12-09T19:28:27.7068270+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec68b777-d495-4250-b3b5-4c844b629fcb" />
+    <UnitTestResult executionId="3f3ff110-0cda-4b05-aaea-6422fe00527e" testId="3e3d612f-da1c-962d-fd1e-b8d64536b762" testName="NotesApi.Tests.NotesTests.Health_Ok" computerName="WIN-6M2K1SI5G6O" duration="00:00:00.0060167" startTime="2026-12-09T19:28:27.7776277+03:00" endTime="2026-12-09T19:28:27.7776278+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f3ff110-0cda-4b05-aaea-6422fe00527e" />
+    <UnitTestResult executionId="a4bfc530-b895-4def-be8b-4cb317d43ed4" testId="c5459a16-1191-55bc-c8dc-5b32ba2cf539" testName="NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note" computerName="WIN-6M2K1SI5G6O" duration="00:00:00.0287609" startTime="2026-12-09T19:28:27.8160999+03:00" endTime="2026-12-09T19:28:27.8161000+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4bfc530-b895-4def-be8b-4cb317d43ed4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Filter matched in collection&#xD;
+                                                                                ↓ (pos 1)&#xD;
+Collection: [Note { Id = 1, Owner = alice, Tag = personal, Text = alice note }, Note { Id = 2, Owner = bob, Tag = personal, Text = bob note }]</Message>
+          <StackTrace>   at NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note() in C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\NotesTests.cs:line 64&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f0599a10-5bcb-4cf5-966d-2beb7a697ef0" testId="ada6f93a-57eb-6ac9-90b7-564273edc3a3" testName="NotesApi.Tests.NotesTests.Search_No_Match_Returns_Empty" computerName="WIN-6M2K1SI5G6O" duration="00:00:00.0244147" startTime="2026-12-09T19:28:27.7713743+03:00" endTime="2026-12-09T19:28:27.7713744+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0599a10-5bcb-4cf5-966d-2beb7a697ef0" />
+    <UnitTestResult executionId="571937c1-0a7c-4f61-884f-6c0196654e30" testId="0715a9a3-3b97-f109-e891-6a855d102cd6" testName="NotesApi.Tests.NotesTests.Search_Own_Note_Is_Returned" computerName="WIN-6M2K1SI5G6O" duration="00:00:00.0390853" startTime="2026-12-09T19:28:27.7467086+03:00" endTime="2026-12-09T19:28:27.7467087+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="571937c1-0a7c-4f61-884f-6c0196654e30" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="NotesApi.Tests.NotesTests.Search_Own_Note_Is_Returned" storage="c:\users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\notesapi.tests\bin\debug\net10.0\notesapi.tests.dll" id="0715a9a3-3b97-f109-e891-6a855d102cd6">
+      <Execution id="571937c1-0a7c-4f61-884f-6c0196654e30" />
+      <TestMethod codeBase="C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NotesApi.Tests.NotesTests" name="Search_Own_Note_Is_Returned" />
+    </UnitTest>
+    <UnitTest name="NotesApi.Tests.NotesTests.Search_No_Match_Returns_Empty" storage="c:\users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\notesapi.tests\bin\debug\net10.0\notesapi.tests.dll" id="ada6f93a-57eb-6ac9-90b7-564273edc3a3">
+      <Execution id="f0599a10-5bcb-4cf5-966d-2beb7a697ef0" />
+      <TestMethod codeBase="C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NotesApi.Tests.NotesTests" name="Search_No_Match_Returns_Empty" />
+    </UnitTest>
+    <UnitTest name="NotesApi.Tests.NotesTests.Add_Text_With_Apostrophe_Works" storage="c:\users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\notesapi.tests\bin\debug\net10.0\notesapi.tests.dll" id="3a2ed406-5223-67e3-cac6-406410252bd6">
+      <Execution id="ec68b777-d495-4250-b3b5-4c844b629fcb" />
+      <TestMethod codeBase="C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NotesApi.Tests.NotesTests" name="Add_Text_With_Apostrophe_Works" />
+    </UnitTest>
+    <UnitTest name="NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note" storage="c:\users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\notesapi.tests\bin\debug\net10.0\notesapi.tests.dll" id="c5459a16-1191-55bc-c8dc-5b32ba2cf539">
+      <Execution id="a4bfc530-b895-4def-be8b-4cb317d43ed4" />
+      <TestMethod codeBase="C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NotesApi.Tests.NotesTests" name="Search_Injection_Does_Not_Return_Bobs_Note" />
+    </UnitTest>
+    <UnitTest name="NotesApi.Tests.NotesTests.Health_Ok" storage="c:\users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\notesapi.tests\bin\debug\net10.0\notesapi.tests.dll" id="3e3d612f-da1c-962d-fd1e-b8d64536b762">
+      <Execution id="3f3ff110-0cda-4b05-aaea-6422fe00527e" />
+      <TestMethod codeBase="C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="NotesApi.Tests.NotesTests" name="Health_Ok" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3a2ed406-5223-67e3-cac6-406410252bd6" executionId="ec68b777-d495-4250-b3b5-4c844b629fcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e3d612f-da1c-962d-fd1e-b8d64536b762" executionId="3f3ff110-0cda-4b05-aaea-6422fe00527e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5459a16-1191-55bc-c8dc-5b32ba2cf539" executionId="a4bfc530-b895-4def-be8b-4cb317d43ed4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ada6f93a-57eb-6ac9-90b7-564273edc3a3" executionId="f0599a10-5bcb-4cf5-966d-2beb7a697ef0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0715a9a3-3b97-f109-e891-6a855d102cd6" executionId="571937c1-0a7c-4f61-884f-6c0196654e30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="4" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.05]   Discovering: NotesApi.Tests&#xD;
+[xUnit.net 00:00:00.07]   Discovered:  NotesApi.Tests&#xD;
+[xUnit.net 00:00:00.07]   Starting:    NotesApi.Tests&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\user\�� �� ࡯�1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 POST http://localhost/notes - application/json;+charset=utf-8 42&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: POST /notes'&#xD;
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]&#xD;
+      Setting HTTP status code 201.&#xD;
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]&#xD;
+      Writing value of type 'Note' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: POST /notes'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 POST http://localhost/notes - 201 - application/json;+charset=utf-8 75.8374ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/notes/search?q=reader - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type 'List`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/notes/search?q=reader - 200 - application/json;+charset=utf-8 5.2055ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\user\�� �� ࡯�1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/notes/search?q=note - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type 'List`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/notes/search?q=note - 200 - application/json;+charset=utf-8 22.8924ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\user\�� �� ࡯�1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/notes/search?q=not-present - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type 'List`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/notes/search?q=not-present - 200 - application/json;+charset=utf-8 20.0378ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\user\�� �� ࡯�1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/health - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /health'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type '&lt;&gt;f__AnonymousType0`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /health'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/health - 200 - application/json;+charset=utf-8 2.5170ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\user\�� �� ࡯�1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/notes/search?q=note - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type 'List`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/notes/search?q=note - 200 - application/json;+charset=utf-8 21.2397ms&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://localhost/notes/search?q=%25%27%20OR%201%3D1%20--%20 - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]&#xD;
+      Setting HTTP status code 200.&#xD;
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]&#xD;
+      Writing value of type 'List`1' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /notes/search'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://localhost/notes/search?q=%25%27%20OR%201%3D1%20--%20 - 200 - application/json;+charset=utf-8 0.9075ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:00.40]       Assert.DoesNotContain() Failure: Filter matched in collection&#xD;
+[xUnit.net 00:00:00.40]                                                                                       ↓ (pos 1)&#xD;
+[xUnit.net 00:00:00.40]       Collection: [Note { Id = 1, Owner = alice, Tag = personal, Text = alice note }, Note { Id = 2, Owner = bob, Tag = personal, Text = bob note }]&#xD;
+[xUnit.net 00:00:00.40]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.40]         C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\NotesTests.cs(64,0): at NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note()&#xD;
+[xUnit.net 00:00:00.40]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.40]   Finished:    NotesApi.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WIN-6M2K1SI5G6O" outcome="Error" timestamp="2026-12-09T19:28:27.8140876+03:00">
+        <Text>[xUnit.net 00:00:00.40]     NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

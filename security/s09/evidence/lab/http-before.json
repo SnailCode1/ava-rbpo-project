@@ -1,0 +1,34 @@
+[
+  {
+    "query": "note",
+    "user": "alice",
+    "status": 200,
+    "notes": [
+      {
+        "id": 1,
+        "owner": "alice",
+        "tag": "personal",
+        "text": "alice note"
+      }
+    ]
+  },
+  {
+    "query": "%' OR 1=1 -- ",
+    "user": "alice",
+    "status": 200,
+    "notes": [
+      {
+        "id": 1,
+        "owner": "alice",
+        "tag": "personal",
+        "text": "alice note"
+      },
+      {
+        "id": 2,
+        "owner": "bob",
+        "tag": "personal",
+        "text": "bob note"
+      }
+    ]
+  }
+]

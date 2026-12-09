@@ -1,0 +1,9 @@
+  NotesApi -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi\bin\Debug\net10.0\NotesApi.dll
+  NotesApi.Tests -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll
+Тестовый запуск для C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+[xUnit.net 00:00:00.67]     NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note [SKIP]
+  Пропущен NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note [1 ms]
+Файл результатов: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\evidence\lab\tests-baseline.trx
+
+Пройден!   : не пройдено     0, пройдено     4, пропущено     1, всего     5, длительность 393 ms. - NotesApi.Tests.dll (net10.0)

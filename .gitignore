@@ -3,3 +3,4 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+security/s09/evidence/lab/*.db*
