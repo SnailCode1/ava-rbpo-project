@@ -1,0 +1,90 @@
+name: Build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: ava_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d ava_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      RESULTS_DIR: ${{ github.workspace }}/s08-results
+      AVA_HTTP_PORT: '18080'
+    defaults:
+      run:
+        shell: bash
+        working-directory: product
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Record checked version
+        run: |
+          mkdir -p "$RESULTS_DIR"
+          git rev-parse HEAD | tee "$RESULTS_DIR/checked_commit.txt"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.16'
+
+      - name: Build and install wheel
+        run: |
+          python --version | tee "$RESULTS_DIR/python-version.txt"
+          python -m pip wheel --no-deps --wheel-dir dist . 2>&1 | tee "$RESULTS_DIR/build.txt"
+          wheels=(dist/*.whl)
+          python -m pip install "${wheels[0]}[dev]" 2>&1 | tee "$RESULTS_DIR/install.txt"
+
+      - name: Run existing tests
+        env:
+          DATABASE_URL: sqlite+pysqlite://
+          TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/ava_test
+        run: |
+          python -m pytest -ra -o pythonpath= --junitxml="$RESULTS_DIR/pytest.xml" 2>&1 | tee "$RESULTS_DIR/pytest.txt"
+
+      - name: Build and verify Compose stack
+        id: compose
+        run: |
+          docker compose version | tee "$RESULTS_DIR/compose-version.txt"
+          docker compose up --build --wait --wait-timeout 120 2>&1 | tee "$RESULTS_DIR/compose-up.txt"
+          docker compose ps | tee "$RESULTS_DIR/compose-ps.txt"
+          app_container="$(docker compose ps -q app)"
+          docker container inspect --format '{{.Image}}' "$app_container" | tee "$RESULTS_DIR/app-image.txt"
+          docker compose exec -T app python --version | tee "$RESULTS_DIR/container-python.txt"
+          docker compose exec -T db postgres --version | tee "$RESULTS_DIR/container-postgres.txt"
+          for endpoint in live ready; do
+            curl --fail-with-body --silent --show-error --max-time 10 \
+              --write-out '\nHTTP %{http_code}\n' \
+              "http://127.0.0.1:$AVA_HTTP_PORT/api/v1/health/$endpoint" \
+              | tee "$RESULTS_DIR/health-$endpoint.txt"
+          done
+
+      - name: Stop Compose stack
+        if: always() && (steps.compose.outcome == 'success' || steps.compose.outcome == 'failure')
+        run: docker compose down --volumes
+
+      - name: Save verification results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.RESULTS_DIR }}

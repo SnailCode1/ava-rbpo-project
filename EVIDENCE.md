@@ -33,3 +33,18 @@
 ## Вывод и границы
 
 Клиенты получают только свои посещения. Клиент A не получил историю B через служебный маршрут, а сотрудник прочитал её по тому же ID. Проверка подтверждает `SR-03` для двух маршрутов истории посещений. Она не охватывает все маршруты с данными клиентов и работу на PostgreSQL.
+
+# S08. Сборка, тесты и стенд проверок
+
+## Версия и запуск
+
+- Проверен [коммит 32b9d23](https://github.com/SnailCode1/ava-rbpo-project/commit/32b9d236ac8551e3469bb05e16230bd53901f64a).
+- В [Dockerfile](./product/Dockerfile) используется Python 3.12. При запуске контейнера выполняется `alembic upgrade head`, затем запускается `uvicorn club_service.main:app`. В [Compose](./product/compose.yaml) используются сервисы `app` и `db` (PostgreSQL 18). Команда запуска из `product/` - `docker compose up --build --wait`. Она описана в [README продукта](./product/README.md#запуск-через-docker-compose).
+- [Build and tests](./.github/workflows/verification.yml) собирает и устанавливает пакет на Python 3.12.16, запускает тесты из `product/tests` с отдельной базой PostgreSQL и поднимает стенд через Compose. В артефакт прогона входят `checked_commit.txt`, отчёт pytest, ID образа и ответы `/api/v1/health/live` и `/api/v1/health/ready`.
+
+## Результаты
+
+- Локально на Windows собран и установлен `ava_club_service-0.1.0-py3-none-any.whl`. Тесты запущены на установленном пакете с Python 3.12.16, pytest 8.4.2 и SQLite 3.53.1. Результат - `38 passed, 7 skipped`. Пропущены тесты PostgreSQL, так как `TEST_DATABASE_URL` локально не задан.
+- Локальный запуск на Windows из `product/`. Команда `docker compose up --build --wait` собрала образ `product-app:latest`. Контейнеры `product-db-1` и `product-app-1` перешли в состояние `Healthy`. SHA-256 списка манифестов образа - `45d35bc71d65d300b941ec38d75dd4383fff888f5a321a450b2cb4e35d31be93`.
+- Проверки API на `127.0.0.1:8000`. `GET /api/v1/health/live` вернул `{"status":"ok"}`. `GET /api/v1/health/ready` вернул `{"status":"ready","database":"ok"}`.
+- Другие участники успешно повторили локальный запуск Compose на коммите `32b9d23`.
