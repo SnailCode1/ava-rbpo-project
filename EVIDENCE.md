@@ -48,3 +48,4 @@
 - Локальный запуск на Windows из `product/`. Команда `docker compose up --build --wait` собрала образ `product-app:latest`. Контейнеры `product-db-1` и `product-app-1` перешли в состояние `Healthy`. SHA-256 списка манифестов образа - `45d35bc71d65d300b941ec38d75dd4383fff888f5a321a450b2cb4e35d31be93`.
 - Проверки API на `127.0.0.1:8000`. `GET /api/v1/health/live` вернул `{"status":"ok"}`. `GET /api/v1/health/ready` вернул `{"status":"ready","database":"ok"}`.
 - Другие участники успешно повторили локальный запуск Compose на коммите `32b9d23`.
+- Успешный прогон [GitHub Actions](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48355189454). SHA-256: a7b174289eba661fc9356f366d76491967599c2923fb05eb40eff66bef789763.
