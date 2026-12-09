@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-12-09T20:44:03.446247+00:00",
-  "findings_sha256": "84d29ca4854f88759c6f83d4752da84a7886fd0a3ec551fbbda561050545a95a",
+  "findings_sha256": "7f0701560417c6cb39728181fa74bc564820e6f19c4001add326929821767e35",
   "sha256": {
     ".gitattributes": "7865519c91b86913f319c20dbbe13e897ff9c92f70ad0d4fa48a0b60cd3e9565",
     ".gitignore": "bb776165546aa0926c9819e5c01450ea4737906c32050b175c95da0b57686b58",
@@ -135,5 +135,6 @@
     "lab/src/LabDast.Api/LabDast.Api.csproj": "af5758958d6db95ceeef7769f6b19718332bf060202340c684afb1aa567f0416",
     "lab/src/LabDast.Api/Program.cs": "f06dbd05e6b25d160ea4723ae8bdd102af98c657abc4a8183504d706e0e94e8c",
     "lab/zap/reports/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  }
+  },
+  "findings_hash_representation": "Git blob bytes with LF line endings"
 }
