@@ -1,0 +1,19 @@
+@base = http://127.0.0.1:8080
+
+### 0. Проверка локального стенда
+GET {{base}}/health
+
+### 1. Обычный запрос; не является эксплуатационной нагрузкой
+POST {{base}}/rules/preview
+Content-Type: application/json
+
+[
+  {"name":"alpha","enabled":true},
+  {"name":"beta","enabled":false}
+]
+
+### 2. Некорректный документ: ожидается 400
+POST {{base}}/rules/preview
+Content-Type: application/json
+
+{"not":"a list"}

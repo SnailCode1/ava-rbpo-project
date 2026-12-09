@@ -1,0 +1,33 @@
+{
+  "upstream": "https://github.com/hse-rbpo-bachelor-2026/S11-demo-sbom",
+  "upstream_commit": "4ef38807d9a42036f0349ea7f59ea8ce451c361b",
+  "before_commit": "0883f0590da597ad8b0bc69fb371947a1b7e075c",
+  "after_commit": "70d609b4664af934d7eff04ad967ca64c9fe29bd",
+  "sha256": {
+    ".dockerignore": "70c8c64739258de787a6fb3437b32b5729bdb84fa8033818bec264a9a50b8ccc",
+    ".gitignore": "7abea1a8fd4483cb17ecb47310605729211dc0cf29c8a2b255c27b20e62c1265",
+    "Dockerfile": "ade58309b9818da4edb1734a3caeeb450476ba91311919360d3578cfd0b7cf74",
+    "fix.patch": "a2fb20c95594ddd8305c5e2c18afba53ea46020c89ea7fe6fcd7f6edd94950a2",
+    "global.json": "e3335102c19ac85cf932aa9955374bb43ea5e5bf068c1a7cb8e265cb9080136f",
+    "README.md": "b3ec913119e92f1be962e6dd012acd5788a7ddaed838d0331f13799adbc2fd3c",
+    "requests.http": "a21ab6591bd75cd11fdf178134333d70bb6c04bb5a10f3797bc0b1b3654ffe6d",
+    "source-history.bundle": "dcb6d3e097e343aa4036ae0ce5162970a23503798ae60ad69ab1c79ba5fa64c1",
+    "offline/illustrative.cdx.json": "24ad25208b4be381c7a29241a5d3c6ab69b25d9bc63d02010e78ad38b1a95edd",
+    "offline/README.md": "800c3e01fa5d3f48cf776bd9fb2b1affa2eca1f49c3601f08db422dc786c53a2",
+    "offline/study-cases.md": "5713aea77263c9c45b8546de15a439deaacac2d52ea22d4ef9e435a2858c7813",
+    "samples/rules-invalid.json": "8dd06030124b4e093f481c299552b5e6712d5e5ab2da32ef5a2adf541d7b5402",
+    "samples/rules-valid.json": "25b47db71e72d07f9bc0d7fef5fb3afc0ea0af7c0236ec929135ef50c000c840",
+    "scripts/collect-ci.sh": "5d4bc85ab77bcb7dc1167cd27e544bde12a24be1d7c876904e8389d8b2748b01",
+    "scripts/collect.ps1": "7c341c3a589806d512598e3fc6f502421c9b0ad23ea95d169361dcd98021198b",
+    "scripts/compare.ps1": "3c183b9edfb6d229cd1eae9acd260f9f7d1550aa204c7667673cc7b5befe2525",
+    ".github/workflows/security.yml": "6bbb2084afabb1573829d0f0533a7e7bb7afd4562d22f1feab5a19ce88db3624",
+    "src/DemoSbom.Api/DemoSbom.Api.csproj": "61810b099ccdeabe0b7a872cf528d75e80c7fc605aa27159cf0d5b65d549098c",
+    "src/DemoSbom.Api/LegacyImageHelper.cs": "26b12e65a32fed99e4da0aaebb13d1efd4506fba703f4a79765599001b031c2d",
+    "src/DemoSbom.Api/packages.lock.json": "64ac6e0457479f10d0fa281ec4e6fdc011772e59eb68650cc5ac4c09f280e1d0",
+    "src/DemoSbom.Api/Program.cs": "89166cbff14441a4b07d0930522349ae52df3be2ffa177d876b76cc2134d7949",
+    "src/DemoSbom.Api/RuleInput.cs": "6e9c457bf028717ae99b70c251ac19126e49ecaaa1e673efea76d592d1466403",
+    "tests/DemoSbom.Tests/ApiTests.cs": "163347f4f778f11ec0cb98910c69b60db8321d0c3fc9fbeba5eb1c2bbad2e512",
+    "tests/DemoSbom.Tests/DemoSbom.Tests.csproj": "1c4849256b54140f23dc131ee923e76eb3e21bad79a561cd7223f6a72f776812",
+    "tests/DemoSbom.Tests/packages.lock.json": "8ff6da985e285393bedd14b1b9ac9c0b236677df4d35b6da999781b40fe73c69"
+  }
+}

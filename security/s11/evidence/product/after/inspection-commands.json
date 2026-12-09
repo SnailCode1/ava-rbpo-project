@@ -1,0 +1,38 @@
+[
+  {
+    "step": "image-packages",
+    "argv": [
+      ".tools-s09/s11/trivy/trivy.exe",
+      "image",
+      "--image-src",
+      "docker",
+      "--scanners",
+      "vuln",
+      "--list-all-pkgs",
+      "--format",
+      "json",
+      "--output",
+      "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\after\\image-packages.json",
+      "sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "embedded-inspection",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--user",
+      "0",
+      "--network",
+      "none",
+      "--entrypoint",
+      "python",
+      "sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc",
+      "-c",
+      "import os,json\nlocations=[]\nembedded=[]\nfor directory, dirs, files in os.walk('/'):\n    if directory in ['/proc','/sys','/dev']:\n        dirs[:]=[]\n        continue\n    for name in files + dirs:\n        if 'setuptools' in name.lower():\n            locations.append(os.path.join(directory,name))\n    for name in files:\n        if not name.endswith(('.cdx.json','.spdx.json','.cdx','.spdx')):\n            continue\n        path=os.path.join(directory,name)\n        try:\n            with open(path) as stream:\n                document=json.load(stream)\n            found=[{'name':c.get('name'),'version':c.get('version') or c.get('versionInfo')}\n                   for c in document.get('components',document.get('packages',[]))\n                   if c.get('name')=='setuptools']\n            if found:\n                embedded.append({'path':path,'components':found})\n        except (ValueError,OSError):\n            pass\nprint(json.dumps({'locations':locations,'embedded':embedded},indent=2))\n"
+    ],
+    "exit_code": 0
+  }
+]

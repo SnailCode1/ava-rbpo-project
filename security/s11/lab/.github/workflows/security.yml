@@ -1,0 +1,38 @@
+name: S11 component and image evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  component-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore and test
+        run: |
+          dotnet restore tests/DemoSbom.Tests/DemoSbom.Tests.csproj
+          dotnet test tests/DemoSbom.Tests/DemoSbom.Tests.csproj --configuration Release --no-restore --logger 'trx;LogFileName=tests.trx' --results-directory evidence
+      - name: Build image
+        run: docker build --build-arg BUILD_REVISION="$GITHUB_SHA" -t demo-sbom:ci .
+      - name: Record checked identity
+        run: |
+          printf 'commit=%s\n' "$GITHUB_SHA" > evidence/identity.txt
+          docker image inspect demo-sbom:ci --format '{{.Id}}' >> evidence/identity.txt
+          docker image inspect demo-sbom:ci --format '{{json .RepoDigests}}' >> evidence/identity.txt
+          dotnet --version >> evidence/identity.txt
+      - name: Syft 1.57.1 and Trivy 0.76.2 — generate actual reports
+        run: bash scripts/collect-ci.sh
+      - name: Upload build and scanning evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s11-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn

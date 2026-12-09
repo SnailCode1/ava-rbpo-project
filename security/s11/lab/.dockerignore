@@ -1,0 +1,14 @@
+.git
+.gitignore
+.vscode
+**/bin
+**/obj
+**/TestResults
+reports
+samples
+scripts
+offline
+tests
+.github
+*.md
+.trivy-cache

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/.vs/
+.vscode/
+reports/
+*.user
+*.suo
+.env
+.trivy-cache/

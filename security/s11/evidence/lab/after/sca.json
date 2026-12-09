@@ -1,0 +1,327 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a25c5f-d8ad-7ec7-b165-6e82a1623271",
+  "CreatedAt": "2026-12-09T22:55:14.9899686+03:00",
+  "ArtifactName": "src/DemoSbom.Api",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "bin/Release/net10.0/DemoSbom.Api.deps.json",
+      "Class": "lang-pkgs",
+      "Type": "dotnet-core",
+      "Packages": [
+        {
+          "ID": "DemoSbom.Api/1.0.0",
+          "Name": "DemoSbom.Api",
+          "Identifier": {
+            "PURL": "pkg:nuget/DemoSbom.Api@1.0.0",
+            "UID": "f82a95ed4bc8f465"
+          },
+          "Version": "1.0.0",
+          "Relationship": "root",
+          "DependsOn": [
+            "Newtonsoft.Json/13.0.1",
+            "System.Drawing.Common/4.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 70,
+              "EndLine": 74
+            }
+          ],
+          "AnalyzedBy": "dotnet-core"
+        },
+        {
+          "ID": "Newtonsoft.Json/13.0.1",
+          "Name": "Newtonsoft.Json",
+          "Identifier": {
+            "PURL": "pkg:nuget/Newtonsoft.Json@13.0.1",
+            "UID": "27820becb51d6aec"
+          },
+          "Version": "13.0.1",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 82,
+              "EndLine": 88
+            }
+          ],
+          "AnalyzedBy": "dotnet-core"
+        },
+        {
+          "ID": "System.Drawing.Common/4.7.0",
+          "Name": "System.Drawing.Common",
+          "Identifier": {
+            "PURL": "pkg:nuget/System.Drawing.Common@4.7.0",
+            "UID": "b5aeed4606ca06d3"
+          },
+          "Version": "4.7.0",
+          "Relationship": "direct",
+          "DependsOn": [
+            "Microsoft.Win32.SystemEvents/4.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 89,
+              "EndLine": 95
+            }
+          ],
+          "AnalyzedBy": "dotnet-core"
+        },
+        {
+          "ID": "Microsoft.Win32.SystemEvents/4.7.0",
+          "Name": "Microsoft.Win32.SystemEvents",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.Win32.SystemEvents@4.7.0",
+            "UID": "451db4790c0095ba"
+          },
+          "Version": "4.7.0",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 75,
+              "EndLine": 81
+            }
+          ],
+          "AnalyzedBy": "dotnet-core"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2021-24112",
+          "VendorIDs": [
+            "GHSA-rxg9-xrhp-64gj"
+          ],
+          "PkgID": "System.Drawing.Common/4.7.0",
+          "PkgName": "System.Drawing.Common",
+          "PkgIdentifier": {
+            "PURL": "pkg:nuget/System.Drawing.Common@4.7.0",
+            "UID": "b5aeed4606ca06d3"
+          },
+          "InstalledVersion": "4.7.0",
+          "FixedVersion": "4.7.2, 5.0.3",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-24112",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory NuGet",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anuget"
+          },
+          "Fingerprint": "sha256:b280ebab01fce1e8e6513798b442cbfef1e7d9778dbf55b753e56e539602934e",
+          "Title": "dotnet: Remote Code Execution Vulnerability",
+          "Description": ".NET Core Remote Code Execution Vulnerability",
+          "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-94"
+          ],
+          "VendorSeverity": {
+            "bitnami": 4,
+            "ghsa": 4,
+            "nvd": 4,
+            "photon": 4,
+            "redhat": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-24112",
+            "https://github.com/dotnet/announcements/issues/176",
+            "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2021-24112",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-24112",
+            "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-24112",
+            "https://www.cve.org/CVERecord?id=CVE-2021-24112"
+          ],
+          "PublishedDate": "2021-02-25T23:15:16.57Z",
+          "LastModifiedDate": "2026-10-07T17:16:42.15Z"
+        }
+      ]
+    },
+    {
+      "Target": "packages.lock.json",
+      "Class": "lang-pkgs",
+      "Type": "nuget",
+      "Packages": [
+        {
+          "ID": "Newtonsoft.Json@13.0.1",
+          "Name": "Newtonsoft.Json",
+          "Identifier": {
+            "PURL": "pkg:nuget/Newtonsoft.Json@13.0.1",
+            "UID": "e9b38e8eba765f78"
+          },
+          "Version": "13.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 5,
+              "EndLine": 10
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "System.Drawing.Common@4.7.0",
+          "Name": "System.Drawing.Common",
+          "Identifier": {
+            "PURL": "pkg:nuget/System.Drawing.Common@4.7.0",
+            "UID": "18ef710e193d1294"
+          },
+          "Version": "4.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "Microsoft.NETCore.Platforms@3.1.0",
+            "Microsoft.Win32.SystemEvents@4.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 11,
+              "EndLine": 20
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.NETCore.Platforms@3.1.0",
+          "Name": "Microsoft.NETCore.Platforms",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.NETCore.Platforms@3.1.0",
+            "UID": "3a19f68e47583649"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 21,
+              "EndLine": 25
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.Win32.SystemEvents@4.7.0",
+          "Name": "Microsoft.Win32.SystemEvents",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.Win32.SystemEvents@4.7.0",
+            "UID": "42aa043ae7d49fb3"
+          },
+          "Version": "4.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "Microsoft.NETCore.Platforms@3.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 26,
+              "EndLine": 33
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2021-24112",
+          "VendorIDs": [
+            "GHSA-rxg9-xrhp-64gj"
+          ],
+          "PkgID": "System.Drawing.Common@4.7.0",
+          "PkgName": "System.Drawing.Common",
+          "PkgIdentifier": {
+            "PURL": "pkg:nuget/System.Drawing.Common@4.7.0",
+            "UID": "18ef710e193d1294"
+          },
+          "InstalledVersion": "4.7.0",
+          "FixedVersion": "4.7.2, 5.0.3",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-24112",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory NuGet",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anuget"
+          },
+          "Fingerprint": "sha256:231ac43dcffd01b2a2212d483d95674a4bdd78c4d34966a7718c6cbe9a143e5c",
+          "Title": "dotnet: Remote Code Execution Vulnerability",
+          "Description": ".NET Core Remote Code Execution Vulnerability",
+          "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-94"
+          ],
+          "VendorSeverity": {
+            "bitnami": 4,
+            "ghsa": 4,
+            "nvd": 4,
+            "photon": 4,
+            "redhat": 3
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2021-24112",
+            "https://github.com/dotnet/announcements/issues/176",
+            "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2021-24112",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-24112",
+            "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-24112",
+            "https://www.cve.org/CVERecord?id=CVE-2021-24112"
+          ],
+          "PublishedDate": "2021-02-25T23:15:16.57Z",
+          "LastModifiedDate": "2026-10-07T17:16:42.15Z"
+        }
+      ]
+    }
+  ]
+}

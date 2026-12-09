@@ -1,0 +1,122 @@
+[1/7] SDK, restore, tests. Revision 70d609b4664af934d7eff04ad967ca64c9fe29bd
+  Определение проектов для восстановления...
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический) [C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj]
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+  Все проекты обновлены для восстановления.
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+  DemoSbom.Api -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\bin\Release\net10.0\DemoSbom.Api.dll
+  DemoSbom.Tests -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\bin\Release\net10.0\DemoSbom.Tests.dll
+Тестовый запуск для C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\bin\Release\net10.0\DemoSbom.Tests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Файл результатов: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\reports\after\s11-tests.trx
+
+Пройден!   : не пройдено     0, пройдено     3, пропущено     0, всего     3, длительность 146 ms. - DemoSbom.Tests.dll (net10.0)
+[2/7] Docker image demo-sbom:after
+powershell : #0 building with "desktop-linux" instance using docker driver
+строка:2 знак:1293
++ ...  advisory'; powershell -NoProfile -ExecutionPolicy Bypass -File .tool ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-noble
+#3 DONE 0.4s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble
+#2 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 173B done
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50
+bcd 0.0s done
+#5 DONE 0.1s
+
+#6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564
+830cd7 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 2.07kB done
+#7 DONE 0.0s
+
+#8 [build 2/5] WORKDIR /source
+#8 CACHED
+
+#9 [build 3/5] COPY src/DemoSbom.Api/ src/DemoSbom.Api/
+#9 DONE 0.0s
+
+#10 [build 4/5] RUN dotnet restore src/DemoSbom.Api/DemoSbom.Api.csproj
+#10 0.732   Determining projects to restore...
+#10 4.804 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1904: Package 'System.Drawing.Common' 4.7.0 has a kn
+own critical severity vulnerability, https://github.com/advisories/GHSA-rxg9-xrhp-64gj
+#10 4.873   Restored /source/src/DemoSbom.Api/DemoSbom.Api.csproj (in 3.92 sec).
+#10 DONE 4.9s
+
+#11 [build 5/5] RUN dotnet publish src/DemoSbom.Api/DemoSbom.Api.csproj -c Release --no-restore -o /out
+#11 0.749 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1904: Package 'System.Drawing.Common' 4.7.0 has a kn
+own critical severity vulnerability, https://github.com/advisories/GHSA-rxg9-xrhp-64gj
+#11 2.305   DemoSbom.Api -> /source/src/DemoSbom.Api/bin/Release/net10.0/DemoSbom.Api.dll
+#11 2.334   DemoSbom.Api -> /out/
+#11 DONE 2.4s
+
+#12 [stage-1 2/3] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1 3/3] COPY --from=build /out/ ./
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:7a83967f880cd2f6e085dbf0ff408bc8826d2f19b6b25c0f3346fae136348a9d 0.0s done
+#14 exporting config sha256:96514065e9e78f4bd724f1f83cfce59e19dd54b513cda0c3e7c7c6b1e7cf6e72 0.0s done
+#14 exporting attestation manifest sha256:296df35c0412fd194f87705e424ea3f0fc2c04826a6bbf8d1ae3c7ea980f1544 0.0s done
+#14 exporting manifest list sha256:03d54182a2421c80fa568eed5e200d15bc30d385594039a55bde1195993ef214 0.0s done
+#14 naming to docker.io/library/demo-sbom:after
+#14 naming to docker.io/library/demo-sbom:after done
+#14 unpacking to docker.io/library/demo-sbom:after 0.0s done
+#14 DONE 0.4s
+[3/7] CycloneDX SBOM of the same image
+[4/7] SCA from NuGet lock graph
+2026-12-09T22:55:14+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:55:14+03:00	INFO	Number of language-specific files	num=2
+2026-12-09T22:55:14+03:00	INFO	[dotnet-core] Detecting vulnerabilities...
+2026-12-09T22:55:14+03:00	INFO	[nuget] Detecting vulnerabilities...
+[5/7] Image vulnerabilities
+2026-12-09T22:55:15+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:55:17+03:00	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-09T22:55:17+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=97
+2026-12-09T22:55:17+03:00	INFO	Number of language-specific files	num=3
+2026-12-09T22:55:17+03:00	INFO	[dotnet-core] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+[6/7] Scan of third-party CycloneDX (comparison, may differ)
+2026-12-09T22:55:17+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:55:17+03:00	INFO	Detected SBOM format	format="cyclonedx-json"
+2026-12-09T22:55:17+03:00	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-09T22:55:17+03:00	WARN	Recommend using Trivy to generate SBOMs
+2026-12-09T22:55:17+03:00	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-09T22:55:17+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=100
+2026-12-09T22:55:17+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T22:55:17+03:00	INFO	[nuget] Detecting vulnerabilities...
+[7/7] Record real metadata and result hashes
+Успешно созданы реальные результаты в C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\reports\after. Image ID: sha256:03d54182a2421c80fa568eed5e200d15bc30d385594039a55bde1195993ef214

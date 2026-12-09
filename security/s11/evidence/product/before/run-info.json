@@ -1,0 +1,286 @@
+{
+  "started_utc": "2026-12-09T19:52:30.104777+00:00",
+  "commands": [
+    {
+      "step": "commit",
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=C:/Users/user/\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1/ava-rbpo-project-snailcode1",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "status",
+      "argv": [
+        "git",
+        "-c",
+        "safe.directory=C:/Users/user/\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1/ava-rbpo-project-snailcode1",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "docker-version",
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "syft-version",
+      "argv": [
+        ".tools-s09/s11/syft/syft.exe",
+        "version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "trivy-version",
+      "argv": [
+        ".tools-s09/s11/trivy/trivy.exe",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "build",
+      "argv": [
+        "docker",
+        "build",
+        "--pull",
+        "-f",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\product\\Dockerfile",
+        "-t",
+        "ava-club-s11:before",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\product"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "inspect",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "ava-club-s11:before"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "runtime-packages",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "python",
+        "sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "freeze",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "python",
+        "sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27",
+        "-m",
+        "pip",
+        "freeze",
+        "--exclude",
+        "ava-club-service"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "sbom",
+      "argv": [
+        ".tools-s09/s11/syft/syft.exe",
+        "docker:sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27",
+        "-o",
+        "cyclonedx-json@1.7=C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\before\\image.cdx.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "sca",
+      "argv": [
+        ".tools-s09/s11/trivy/trivy.exe",
+        "fs",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\before\\sca.json",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ava-s11-fhy5izqd"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "image-scan",
+      "argv": [
+        ".tools-s09/s11/trivy/trivy.exe",
+        "image",
+        "--image-src",
+        "docker",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\before\\image-scan.json",
+        "sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "sbom-sca",
+      "argv": [
+        ".tools-s09/s11/trivy/trivy.exe",
+        "sbom",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\before\\sbom-sca.json",
+        "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\before\\image.cdx.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "trivy-db",
+      "argv": [
+        ".tools-s09/s11/trivy/trivy.exe",
+        "--version"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "commit": "50f504a9696b4a5f7cdcab641f16306a7c9d2a2c",
+  "status": "?? security/s11/",
+  "source_sha256": {
+    "product/.dockerignore": "2ab1c142d462905aacac585e1a23ff54f19978236281670afb96426cdddd2cc1",
+    "product/.env.example": "4e15282d2c9d4fe7e4af1dbf31d6159a757df0c5b9e5a25dddc247da92321bdb",
+    "product/.gitignore": "8c1fc77a4b4db147d837e180a42afdf03a5db2f8fc4a9b4497c2090cc456f3ff",
+    "product/alembic.ini": "92cf8fdf7205115ce445b325c5bf2dcbc12bf78196d0c837b78ee163cd640ad4",
+    "product/compose.yaml": "206997d07103b02aefa757236c8cc46556596e0d8ec4047c5d64f347c4556119",
+    "product/Dockerfile": "858de47a3f0be9c400d181645888b80ef44ddc4423c3177d72dc70b55c7bbd28",
+    "product/pyproject.toml": "cf0ea1259991b1793d233dfb642962ffcc49c47461a8b54f54d47c3b625a1bd9",
+    "product/README.md": "2836d5e33ad90ec3e0196407150484202a5f35cf0ebb7f739e67326b0ae6d05c",
+    "product/migrations/env.py": "fbbe125aabf7907fde886a0a77bff0734069387398fc9e025f33af072f622c59",
+    "product/migrations/script.py.mako": "614702189bdc775f9d85a5fd463d95b006d9e9440232025529842ec6e30e021c",
+    "product/tests/conftest.py": "d66ab1fc302c8945dea446ae07d3b9ec517fdeb9f3299bd9490751abaac254a2",
+    "product/tests/test_auth_users.py": "6aacae0f0fba4b65bda0b965b555f4f4a6c817badc53a77460a2ea3f762381bf",
+    "product/tests/test_freezes.py": "d5a4353b4d51c89f071d8e1f3edf6aeffb70463a39bbcfeb471d537ec1c56e5c",
+    "product/tests/test_health.py": "65289bc3f2c7f513c65361ed0fb0cb5304d43135902d53acb9eb11decf356f2c",
+    "product/tests/test_membership_requests.py": "94e5cc8091cfdd16ca21a31729e6ad8ecdb07b961e95ec15195c7c0ca8fad189",
+    "product/tests/test_plans_memberships.py": "9456f139cc2f2d4d959fd5fea49af9777464d8a7770073e452b96f3d78d067a6",
+    "product/tests/test_postgresql_integration.py": "e20c4824b0b2dcc6053dbb88558cafff148c6da1bd83ad857afbc337d8fee168",
+    "product/tests/test_visits.py": "097182d5a1f9a929130a2651fc8cbc1355609ce9c527612fe01f9787d1b48189",
+    "product/migrations/versions/20261004_01_initial_membership_schema.py": "128de2089cea487bbc84fcc2d42a41f21fafb99d376bc191c8d32b78cdd302f6",
+    "product/migrations/versions/20261209_02_membership_freezes.py": "e8413afb13139d183e619e50e4be647ff9d9447f5bde0e98bb23cfab777d42ab",
+    "product/migrations/versions/20261209_03_membership_requests.py": "ee1aa573462079a70f29410c90009912929e0df6117d8d38550019b3cdf34405",
+    "product/src/club_service/cli.py": "eaaebb14fb2473a64427bb637fd987b1d464222dc3ac2305515786d26c1d2320",
+    "product/src/club_service/main.py": "fe9abd633f5709a8422c0d7b3f87a15c0d033d05a7cda2cf6d42ef3a5d22c5ad",
+    "product/src/club_service/__init__.py": "41362a5ea4931c546433d4c48290c5707bf02dbbea1c3aafa9f43d1225e47003",
+    "product/src/club_service/api/errors.py": "8ba9766e56ac9c655be00e0daba7eaac120886980c8b364419a68aecce573d5f",
+    "product/src/club_service/api/router.py": "4109ebadd966c9d448cb7419e4c9416d3246342c3d555d0685e21a544ef1e226",
+    "product/src/club_service/api/__init__.py": "b52c7b3b927376cb0a4eb52bfb1962c5d6ad2c2122a1c4c7b81d4c5f95f48069",
+    "product/src/club_service/core/errors.py": "e5a5eecc8c00cc5e143f7dea62e77e7df5478d265d136ea37dd9ab6bda31ec32",
+    "product/src/club_service/core/security.py": "5a8e2b5cf081314cda8d5b4bd3751a210de43c5353e1211bfa7466d76aaef730",
+    "product/src/club_service/core/settings.py": "61bb04233605ddbfe4ec7f4ef33adb325197e2ae1e40dcc918bacd1b47ae6a82",
+    "product/src/club_service/core/__init__.py": "f249fd05b3b499db4e513c9f7889aab2d161e6b873b14ab0e9fb435d6e5d7e61",
+    "product/src/club_service/domain/enums.py": "3f887a9ebb0b0f1d97b30a889bafadf50ca8e6ed1f9a16ab9f6d1c6f2c6c25d2",
+    "product/src/club_service/domain/__init__.py": "7f02527112a54709d23028550546755e2eae70542fe509d64f53dae0b351dd9d",
+    "product/src/club_service/infrastructure/database.py": "3b315bcb059b39de1f93da964ed2d36cfea88006355b964866fd6cd7b6ce6576",
+    "product/src/club_service/infrastructure/models.py": "0a7a8b9fe479ff05d34e077cbdbaca88f3758df9467cdf3324a092dd25482b12",
+    "product/src/club_service/infrastructure/__init__.py": "008d2ac818bf8a24d9052e876a5f8ccde7afcfb9c26451103eac86dcd8bea15f",
+    "product/src/club_service/repositories/freezes.py": "b79a751255869e4cb9a2d4a62ebfd8e6ce798c32f5c73632965cd4646b023fa0",
+    "product/src/club_service/repositories/memberships.py": "aad30d5bf6193c508aa3429752ec0104870e3f55ef4e095f7c15e1ce482f867c",
+    "product/src/club_service/repositories/membership_requests.py": "90392a268a42981fa6b5924b972007e75c670f150345fccb646483066771a2bd",
+    "product/src/club_service/repositories/plans.py": "d335849b2e404c972173ef90ab67068976804000dee278a7f613739499a2978f",
+    "product/src/club_service/repositories/users.py": "acd60b2461182388a1d9737449c28e753170caa0830049d5b4d08c2d96bcab59",
+    "product/src/club_service/repositories/visits.py": "125ff097c549cf52d5ab0e8b7292b430001fd44a120a88dabc4c088095a27175",
+    "product/src/club_service/repositories/__init__.py": "f5ecadc8a932424cc30c798ece2d00c9cd008d558d40ce35bbaebea2e5fa0351",
+    "product/src/club_service/schemas/auth.py": "1f88cf5c3fe3909bf19b2984edee5b605d691c0f0c094913dc33d05107d58f1b",
+    "product/src/club_service/schemas/health.py": "8bc73e5c96d1867f56a154485ca956f4c37ccfa8c79b0ee7bfe08d0ad3dfafdb",
+    "product/src/club_service/schemas/memberships.py": "4ab3f67ed9fa36b39ce27e8f9619ecd22d0935c3c25164cb4819ede85b42898b",
+    "product/src/club_service/schemas/membership_requests.py": "60b5b60af59422f521d5485a4054922dd6d4b4615f03f4454124375d5d02b2c9",
+    "product/src/club_service/schemas/plans.py": "c36ee37616569a90c69c31626b4fe9291bebb10acfae270e8a077c0319df780e",
+    "product/src/club_service/schemas/users.py": "5c39c85227e37b42dfba4a154f22e1f89ed24bbb9f88b2ec09a8223767970bce",
+    "product/src/club_service/schemas/visits.py": "bc55cae85f19b7c329ddeff943fbd99ae4b55f56b0434a035000c8d605673541",
+    "product/src/club_service/schemas/__init__.py": "cf2d7e4ed002b01d44d1e9672cc0737a35a5415d139eb720c57f9747478b096b",
+    "product/src/club_service/services/auth.py": "57e74500dcb85182e4609e532caeb7906602bbe21c732611bffced20f7534a72",
+    "product/src/club_service/services/freezes.py": "9c051cc30962e297d421c845969804f9bb451604efd0e1ebaac2e3978b279551",
+    "product/src/club_service/services/memberships.py": "c2be68acebaa695f9558118837819fa25f2d7dd02d3a4525bdef6ae3086e1385",
+    "product/src/club_service/services/membership_requests.py": "e111180a5b2f5d880e263197d2c142932427ce07152ec930bea0816dff35c6e3",
+    "product/src/club_service/services/plans.py": "fca78438e4d76aa57eaac2b2a8515dc330943e2e8e9e160754997fbe56b35a5d",
+    "product/src/club_service/services/visits.py": "bcbd33c3e11f423bff0c6769ba46f5f7550177c5fd93d5808781d70df268a8c1",
+    "product/src/club_service/services/__init__.py": "9e092bccb807812c7efdd1021199e8968c5f45d4983832cbd470f4b3543d8f89",
+    "product/src/club_service/api/dependencies/auth.py": "01175a2cc09108ba98380b151d1dd38966677419812bbcbe5f54da372851469b",
+    "product/src/club_service/api/dependencies/__init__.py": "3bbf308dc76af608f878186c82ad9ca83d951f4580c41019eb8abcf57ba80741",
+    "product/src/club_service/api/routes/auth.py": "6b8650cb86b81d40901fec89aef3f416f977552fca7ca562324dda9371df178c",
+    "product/src/club_service/api/routes/health.py": "9e90633b16717517fa19bb1002e3814e9ab92eb41bb1a84657574d56d4db6915",
+    "product/src/club_service/api/routes/memberships.py": "9faf0a067fcff2507f11a9b5d040f319d187ebf3f10c49470140f3c74ebedfa1",
+    "product/src/club_service/api/routes/membership_requests.py": "01b298b35d019d4162cb5d66a177dbb49cb36d330e81481f0c4fc300980015c3",
+    "product/src/club_service/api/routes/plans.py": "048c5bd43779899c790101829e0e1e20d15d757e4490c8840e8f53fcc3376db7",
+    "product/src/club_service/api/routes/users.py": "dd0b00e739f393c6128b02abb3b8a9b4b7c1c6b35b84fa65381c64a5c70fdb11",
+    "product/src/club_service/api/routes/visits.py": "f2502e67482a15c62f1d9878cbc0b6cfe73704822b601b40fd85e632ec5e5cbb",
+    "product/src/club_service/api/routes/__init__.py": "faf1bf87b63a3fa2be823d9649f2410120cc3a1509253127aeed80fea9aaeb8f"
+  },
+  "dockerfile": "product/Dockerfile",
+  "dockerfile_sha256": "858de47a3f0be9c400d181645888b80ef44ddc4423c3177d72dc70b55c7bbd28",
+  "tools": {
+    "docker": "Client: Docker Engine - Community\n Version:           29.10.1\n API version:       1.57\n Go version:        go1.27.4\n Git commit:        c48360f\n Built:             Tue Nov 24 19:49:13 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.102.0 (247973)\n Engine:\n  Version:          29.10.1\n  API version:      1.57 (minimum version 1.40)\n  Go version:       go1.27.4\n  Git commit:       54cd494\n  Built:            Tue Nov 24 19:44:43 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.4.2\n  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51\n runc:\n  Version:          1.5.3\n  GitCommit:        v1.5.3-0-g46365c62\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0",
+    "syft": "Application:   syft\nVersion:       1.57.1\nBuildDate:     2026-11-09T14:36:35Z\nGitCommit:     a0c0d3890a9d79421c403e8fcadec50a2e55bf21\nGitDescription: v1.57.1\nPlatform:      windows/amd64\nGoVersion:     go1.27.3\nCompiler:      gc\nSchemaVersion: 16.1.13",
+    "trivy": "Version: 0.76.2"
+  },
+  "image_tag": "ava-club-s11:before",
+  "image_id": "sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27",
+  "repo_digests": [
+    "ava-club-s11@sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27"
+  ],
+  "trivy_database_after_scan": "Version: 0.76.2\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-09 13:20:02.076774632 +0000 UTC\n  NextUpdate: 2026-12-10 13:20:02.076774263 +0000 UTC\n  DownloadedAt: 2026-12-09 19:53:38.2052852 +0000 UTC",
+  "finished_utc": "2026-12-09T19:53:41.907121+00:00",
+  "artifact_sha256": {
+    "build.log": "9cfb53a7ea7a9cde05b0b70e167426e96e3a80445fae2f73c3604f1a9a070076",
+    "commit.log": "e83edea200de9d15f45e979a9696c4b652241b8799def1793628e46bbb4a4000",
+    "docker-version.log": "925533fcf3d442253b82deb453b74d0592c37551e24324467346a777019063a2",
+    "freeze.log": "67ddb5842e1fee5a2b12843363b82efc9eb8cebf6ff2a565d8e8fb194972e7ca",
+    "image-inspect.json": "465e0f12a5c5cf0d4c78e3b5f7c6c349b01be008b54f0d4a759c931bea4b0c08",
+    "image-scan.json": "42a4425add5bee2535e6a7344567b04833f900d2476c3e0a6ea9075b59da5e6e",
+    "image-scan.log": "12cc58baafbe3f3dd34677fcdec39250df1982783982cb442bdab7197985d240",
+    "image.cdx.json": "18b40816fed5fb3bcab973bfddc0bcc7893fee568a80b7c1041e2f33d58acf2a",
+    "inspect.log": "465e0f12a5c5cf0d4c78e3b5f7c6c349b01be008b54f0d4a759c931bea4b0c08",
+    "requirements-runtime.txt": "19d166582b5e71838b041991498fb74d9c30c9782f74f5046bdfbad7c15d1111",
+    "runtime-packages.json": "3fee478b10624b943547b07d3a82c6cee18361d72b42b1af7db2684bb1f7550a",
+    "runtime-packages.log": "c5740d3e8be6d00ce918b5edaef0d97de215fa4c33a1d9eb048b59cb09eaa720",
+    "sbom-sca.json": "10a67235613a429071447011ccf9b73458bd00be4d318d60eaa79b41e420c4f9",
+    "sbom-sca.log": "ea58b4b7c67a21389599651a0a8d54de7b42f9dd7a42b92b5d3769e83a813f17",
+    "sbom.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sca.json": "dc2f6b38aa145269026c7caecb5824cc9fd5375f908b394bf7ae6effe3b35909",
+    "sca.log": "56bc291b6695a833cf0e71a5612374bbd0ec854f93524fcc05e2ea74b9bbebb0",
+    "status.log": "44e50940036da36b9a49ed7c7c01943a630266b85e070cbc2a27c7aa7aec3a51",
+    "syft-version.log": "4a8b1929b8bc3ef4dcf1fe8df7f8294433b8b53c14fcffeb67737886b0bea0ac",
+    "trivy-db.log": "c3888dd8f3bf8caad94466478f7ce18eb5c77cb562793cb01127744ddae8cb6a",
+    "trivy-version.log": "13b9af18ad5820c1fcfef7cf01b67ea74239fe905c0571822df31e88c16aabc9"
+  }
+}

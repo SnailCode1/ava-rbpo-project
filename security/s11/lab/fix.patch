@@ -1,0 +1,43 @@
+diff --git a/src/DemoSbom.Api/DemoSbom.Api.csproj b/src/DemoSbom.Api/DemoSbom.Api.csproj
+index 5635ff4..e4f89b9 100644
+--- a/src/DemoSbom.Api/DemoSbom.Api.csproj
++++ b/src/DemoSbom.Api/DemoSbom.Api.csproj
+@@ -7,7 +7,7 @@
+   </PropertyGroup>
+   <ItemGroup>
+     
+-    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
++    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+     
+     <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+   </ItemGroup>
+diff --git a/src/DemoSbom.Api/packages.lock.json b/src/DemoSbom.Api/packages.lock.json
+index 9d62eb6..2b1eae2 100644
+--- a/src/DemoSbom.Api/packages.lock.json
++++ b/src/DemoSbom.Api/packages.lock.json
+@@ -4,9 +4,9 @@
+     "net10.0": {
+       "Newtonsoft.Json": {
+         "type": "Direct",
+-        "requested": "[12.0.3, )",
+-        "resolved": "12.0.3",
+-        "contentHash": "6mgjfnRB4jKMlzHSl+VD+oUc1IebOZabkbyWj2RiTgWwYPPuaK1H97G1sHqGwPlS5npiF5Q0OrxN1wni2n5QWg=="
++        "requested": "[13.0.1, )",
++        "resolved": "13.0.1",
++        "contentHash": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A=="
+       },
+       "System.Drawing.Common": {
+         "type": "Direct",
+diff --git a/tests/DemoSbom.Tests/packages.lock.json b/tests/DemoSbom.Tests/packages.lock.json
+index c0fa784..96c4225 100644
+--- a/tests/DemoSbom.Tests/packages.lock.json
++++ b/tests/DemoSbom.Tests/packages.lock.json
+@@ -138,7 +138,7 @@
+       "demosbom.api": {
+         "type": "Project",
+         "dependencies": {
+-          "Newtonsoft.Json": "[12.0.3, )",
++          "Newtonsoft.Json": "[13.0.1, )",
+           "System.Drawing.Common": "[4.7.0, )"
+         }
+       }

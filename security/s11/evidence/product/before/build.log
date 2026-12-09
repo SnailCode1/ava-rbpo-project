@@ -1,0 +1,48 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 490B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 196B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.61kB done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [4/7] COPY src/ src/
+#6 CACHED
+
+#7 [5/7] RUN python -m pip install --no-cache-dir .     && useradd --system --user-group --no-create-home app
+#7 CACHED
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [6/7] COPY alembic.ini ./
+#9 CACHED
+
+#10 [3/7] COPY pyproject.toml README.md ./
+#10 CACHED
+
+#11 [7/7] COPY migrations/ migrations/
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:4a0c617a0219e10656e36d10d8f61add2f647353f3c5e58f3a4753a25632f0cb 0.0s done
+#12 exporting config sha256:88b6c5ce4fddb91a8291bff862547c42ebd43266c982677117579e500fc4d078 0.0s done
+#12 exporting attestation manifest sha256:480025ae99bd1df97e1550c32278ae9cfd0b222341cf1f5a07baf90eb2316d33 0.0s done
+#12 exporting manifest list sha256:0bb30c199e89c074b5eb98b36d46da7109aebe1e92f74825f33bd09f00061f27 0.0s done
+#12 naming to docker.io/library/ava-club-s11:before done
+#12 unpacking to docker.io/library/ava-club-s11:before done
+#12 DONE 0.2s
