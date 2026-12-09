@@ -1,0 +1,38 @@
+S07 / SR-03 / T-02 / D-02
+Project commit: 1c1c8b125d427919a2a3c85d7e9cdb7eaa70b9ec
+Last product change: 29b75626caed91825b0d2bdb07300b342dea68b7
+Run time (Moscow): 2026-12-09T18:08:48+03:00
+Unmodified product snapshot: 55 files match the GitHub archive
+Python 3.12.16, FastAPI 0.115.14, Pydantic 2.14.3, SQLAlchemy 2.0.41, HTTPX 0.28.1, SQLite 3.53.1, pytest 8.4.2
+Transport: HTTPX ASGITransport, in-process event loop; database: SQLite in memory
+Employee: user_id=1, role=EMPLOYEE, POST /api/v1/auth/login HTTP 200
+Client A: user_id=2, role=CLIENT, POST /api/v1/auth/login HTTP 200
+Client B: user_id=3, role=CLIENT, POST /api/v1/auth/login HTTP 200
+Fixture A: POST /api/v1/memberships HTTP 201; POST /api/v1/visits HTTP 201; user_id=2, membership_id=1, visit_id=1
+Fixture B: POST /api/v1/memberships HTTP 201; POST /api/v1/visits HTTP 201; user_id=3, membership_id=2, visit_id=2
+DB visit owners (visit_id, user_id): [(1, 2), (2, 3)]
+
+Client A: GET /api/v1/visits/me
+HTTP 200 [{"id":1,"membership_id":1,"registered_by":1,"visited_at":"2026-12-09T15:08:48.410015","idempotency_key":"d931765d-6d3c-40c9-87e3-951a33a7d013"}]
+PASS
+
+Client B: GET /api/v1/visits/me
+HTTP 200 [{"id":2,"membership_id":2,"registered_by":1,"visited_at":"2026-12-09T15:08:48.417774","idempotency_key":"58ed0ddd-f0c3-4cf3-86ea-eafbad8e65ca"}]
+PASS
+
+Client A: GET /api/v1/users/3/visits
+HTTP 403 {"detail":"Employee role is required"}
+PASS
+
+Employee: GET /api/v1/users/3/visits
+HTTP 200 [{"id":2,"membership_id":2,"registered_by":1,"visited_at":"2026-12-09T15:08:48.417774","idempotency_key":"58ed0ddd-f0c3-4cf3-86ea-eafbad8e65ca"}]
+PASS
+
+S07 access result: 4 checks passed (3 permitted, 1 denied).
+
+Existing project test suite (unchanged)
+...................s.......                                              [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_postgresql_integration.py:20: TEST_DATABASE_URL is not configured
+26 passed, 1 skipped in 1.43s
+S07 verification finished successfully.
