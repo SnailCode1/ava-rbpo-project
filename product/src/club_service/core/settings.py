@@ -2,6 +2,9 @@ import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+LOCAL_JWT_SECRET = "dev-only-change-me-32-characters-minimum"
+EXAMPLE_JWT_SECRET = "change-this-local-secret-key-before-production"
+
 
 def _as_bool(value: str) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
@@ -18,10 +21,20 @@ class Settings:
         repr=False,
     )
     jwt_secret_key: str = field(
-        default="dev-only-change-me-32-characters-minimum",
+        default=LOCAL_JWT_SECRET,
         repr=False,
     )
     jwt_access_token_ttl_minutes: int = 30
+
+    def __post_init__(self) -> None:
+        if self.app_env == "local":
+            return
+        if self.jwt_secret_key in {LOCAL_JWT_SECRET, EXAMPLE_JWT_SECRET} or (
+            len(self.jwt_secret_key.encode()) < 32 or not self.jwt_secret_key.strip()
+        ):
+            raise ValueError(
+                "Set a unique JWT_SECRET_KEY with at least 32 bytes outside local mode"
+            )
 
 
 @lru_cache
@@ -34,9 +47,6 @@ def get_settings() -> Settings:
             "DATABASE_URL",
             "postgresql+psycopg://postgres:postgres@localhost:5432/ava_club",
         ),
-        jwt_secret_key=os.getenv(
-            "JWT_SECRET_KEY",
-            "dev-only-change-me-32-characters-minimum",
-        ),
+        jwt_secret_key=os.getenv("JWT_SECRET_KEY", LOCAL_JWT_SECRET),
         jwt_access_token_ttl_minutes=int(os.getenv("JWT_ACCESS_TOKEN_TTL_MINUTES", "30")),
     )

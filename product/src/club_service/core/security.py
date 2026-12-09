@@ -35,7 +35,12 @@ def create_access_token(user_id: int) -> str:
 def decode_access_token(token: str) -> int | None:
     settings = get_settings()
     try:
-        payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[ALGORITHM])
+        payload = jwt.decode(
+            token,
+            settings.jwt_secret_key,
+            algorithms=[ALGORITHM],
+            options={"require": ["sub", "exp"]},
+        )
         return int(payload["sub"])
     except (KeyError, TypeError, ValueError, jwt.PyJWTError):
         return None

@@ -1,12 +1,25 @@
 import logging
 
 from fastapi import Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from club_service.core.errors import ApplicationError
 
 logger = logging.getLogger(__name__)
+
+
+def request_validation_error_handler(_: Request, error: RequestValidationError) -> JSONResponse:
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": [
+                {"loc": item["loc"], "type": item["type"], "msg": "Invalid request value"}
+                for item in error.errors()
+            ]
+        },
+    )
 
 
 def application_error_handler(_: Request, error: ApplicationError) -> JSONResponse:
