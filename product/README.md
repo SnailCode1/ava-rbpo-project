@@ -2,14 +2,36 @@
 
 Серверная часть системы клубного членства спортзала.
 
-## Требования
+## Запуск через Docker Compose
 
-- Python 3.12+
-- PostgreSQL
+Для локального запуска нужны Docker и Docker Compose. Из корня репозитория
+перейдите в `product/` и поднимите сервисы.
 
-## Локальный запуск
+```bash
+cd product
+docker compose up --build --wait
+```
 
-macOS и Linux:
+Compose поднимает PostgreSQL. После проверки его готовности контейнер приложения
+применяет миграции и запускает API. Swagger UI доступен по адресу
+[`http://127.0.0.1:8000/docs`](http://127.0.0.1:8000/docs).
+Если порт занят, задайте `AVA_HTTP_PORT` в окружении или в `.env`.
+
+Для проверки сквозных сценариев создайте сотрудника и администратора.
+
+```bash
+docker compose exec app python -m club_service.cli create-admin --email admin@example.com
+docker compose exec app python -m club_service.cli create-employee --email employee@example.com
+```
+
+`docker compose down` останавливает сервисы. Данные PostgreSQL сохраняются в
+именованном томе между запусками.
+
+## Запуск с локальным PostgreSQL
+
+Для этого способа нужны Python 3.12+ и PostgreSQL.
+
+**macOS и Linux**
 
 ```bash
 cd product
@@ -21,7 +43,7 @@ python -m dotenv -f .env run -- alembic upgrade head
 uvicorn club_service.main:app --reload --env-file .env
 ```
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 cd product
@@ -63,7 +85,7 @@ $env:TEST_DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/
 pytest -m postgresql
 ```
 
-## Первые служебные пользователи
+## Первые служебные пользователи при запуске без Docker
 
 После применения миграций создайте администратора и сотрудника:
 
