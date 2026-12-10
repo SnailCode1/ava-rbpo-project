@@ -1,0 +1,70 @@
+[
+    {
+        "Id": "sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc",
+        "RepoTags": [
+            "ava-club-s11:after"
+        ],
+        "RepoDigests": [
+            "ava-club-s11@sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-09T19:55:56.086041107Z",
+        "Config": {
+            "User": "app",
+            "ExposedPorts": {
+                "8000/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "alembic upgrade head && exec uvicorn club_service.main:app --host 0.0.0.0 --port 8000"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 368665738,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+                "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+                "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+                "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+                "sha256:11def4c926fc6c247c2ae56999c8df48e0d2fa3edf750f2dd75a6d639b616e3a",
+                "sha256:edb3f8045f5ae24069d8ad6c5f39eacbf817dad470c515cf518a49670030978e",
+                "sha256:340c8ac09983af6a2f9d656c6f6595f683d3c06fcaf5db48c8c645cfd3f2a853",
+                "sha256:96cd52ae094502940973ba11b83b05792acdb1e6b29c8f462dc59ae1d235bebf",
+                "sha256:fdd078b5270327e8dde39b30296cd8931740ad5ad92105ec95e799cce235405f",
+                "sha256:93cb4eb6f93facaadde0270e86363cd9be6090a5a32a90a17898285b3df8a512",
+                "sha256:496da1dfb0c9bde176156f5808ae227ab1e6c603a66eac985e0cfa9cf1a19aa5"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-09T19:55:58.77795081Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "fw189sju8sqs0qjjq9kxd7674",
+                    "CreatedAt": "2026-12-09T19:56:00.309330077Z"
+                }
+            ]
+        }
+    }
+]

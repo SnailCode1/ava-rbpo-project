@@ -1,0 +1,30 @@
+Semgrep completed; findings: 7. Report: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\reports\local\semgrep-after.json
+Exit 0 means the scan completed. It does not mean the code has no defects.
+sql-commandtext-assignment  src/NotesApi/NotesRepository.cs:27
+sql-commandtext-assignment  src/NotesApi/NotesRepository.cs:35
+sql-commandtext-assignment  src/NotesApi/NotesRepository.cs:48
+sql-commandtext-assignment  src/NotesApi/NotesRepository.cs:62
+weak-hash-md5  src/NotesApi/Signals.cs:16
+password-field-literal  src/NotesApi/Signals.cs:23
+insecure-random  src/NotesApi/Signals.cs:30
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 42 files with 5 Code rules:
+  Scanning 6 files with 5 csharp rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 7 (7 blocking)
+ • Rules run: 5
+ • Targets scanned: 6
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files larger than  files 1.0 MB: 43
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 5 rules on 6 files: 7 findings.

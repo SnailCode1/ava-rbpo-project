@@ -1,0 +1,16 @@
+  NotesApi -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi\bin\Debug\net10.0\NotesApi.dll
+  NotesApi.Tests -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll
+Тестовый запуск для C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+  Не пройден NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note [28 ms]
+  Сообщение об ошибке:
+   Assert.DoesNotContain() Failure: Filter matched in collection
+                                                                                ↓ (pos 1)
+Collection: [Note { Id = 1, Owner = alice, Tag = personal, Text = alice note }, Note { Id = 2, Owner = bob, Tag = personal, Text = bob note }]
+  Трассировка стека:
+     at NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note() in C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\NotesTests.cs:line 64
+--- End of stack trace from previous location ---
+Файл результатов: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\evidence\lab\tests-red.trx
+
+Не пройден!: не пройдено     1, пройдено     4, пропущено     0, всего     5, длительность 302 ms. - NotesApi.Tests.dll (net10.0)
+[xUnit.net 00:00:00.40]     NotesApi.Tests.NotesTests.Search_Injection_Does_Not_Return_Bobs_Note [FAIL]

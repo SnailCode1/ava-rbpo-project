@@ -1,0 +1,18 @@
+{
+  "syft_archive_sha256": "3a01fe865076bb548352195b77e88fa4649277861ea458efe165c3a810b6dcc7",
+  "trivy_archive_sha256": "691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6",
+  "actions": {
+    "checkout": {
+      "tag": "v7.0.1",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    "setup-python": {
+      "tag": "v7.1.0",
+      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    "upload-artifact": {
+      "tag": "v7.0.2",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    }
+  }
+}

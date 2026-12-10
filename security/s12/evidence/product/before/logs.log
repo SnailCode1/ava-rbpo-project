@@ -1,0 +1,64 @@
+app-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+app-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+app-1  | INFO  [alembic.runtime.migration] Running upgrade  -> 20261004_01, Create users, membership plans, memberships, and visits.
+app-1  | INFO  [alembic.runtime.migration] Running upgrade 20261004_01 -> 20261209_02, Store membership freeze periods and remaining freeze days.
+app-1  | INFO  [alembic.runtime.migration] Running upgrade 20261209_02 -> 20261209_03, Store requests and the results of staff payment confirmation.
+app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     172.20.0.4:43552 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55858 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55872 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55874 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55884 - "POST /api/v1/auth/login HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.4:55900 - "GET /api/v1/users/me HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.4:55908 - "GET /openapi.json HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55914 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55926 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55936 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:55944 - "GET /api/v1/users/me HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.4:55950 - "GET /api/v1/users/1 HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.4:55962 - "GET /api/v1/admin/membership-plans HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/users/me HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/users/1 HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.5:39838 - "GET /api/v1/admin/membership-plans HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.20.0.4:56098 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:56108 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:56124 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:56130 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:56140 - "GET /api/v1/users/1 HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.4:56150 - "GET /api/v1/admin/membership-plans HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/users/1 HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.5:58324 - "GET /api/v1/admin/membership-plans HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.4:43034 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:43036 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:43046 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:43062 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:43066 - "GET /api/v1/users/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:43068 - "GET /api/v1/admin/membership-plans HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/users/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:58406 - "GET /api/v1/admin/membership-plans HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.20.0.4:45520 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:45522 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:45530 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:45538 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:45548 - "GET /api/v1/users/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.4:45554 - "GET /api/v1/admin/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/health/live HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/health/ready HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/membership-plans HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/users/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.20.0.5:48410 - "GET /api/v1/admin/membership-plans HTTP/1.1" 200 OK

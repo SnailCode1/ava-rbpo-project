@@ -1,0 +1,66 @@
+{
+  "lab": {
+    "before": {
+      "sca": {
+        "total": 4,
+        "unique_package_advisory": 2
+      },
+      "image-scan": {
+        "total": 69,
+        "unique_package_advisory": 69
+      },
+      "sbom-sca": {
+        "total": 20,
+        "unique_package_advisory": 20
+      },
+      "components": 799
+    },
+    "after": {
+      "sca": {
+        "total": 2,
+        "unique_package_advisory": 1
+      },
+      "image-scan": {
+        "total": 68,
+        "unique_package_advisory": 68
+      },
+      "sbom-sca": {
+        "total": 19,
+        "unique_package_advisory": 19
+      },
+      "components": 799
+    }
+  },
+  "product": {
+    "before": {
+      "sca": {
+        "total": 0,
+        "unique_package_advisory": 0
+      },
+      "image-scan": {
+        "total": 398,
+        "unique_package_advisory": 398
+      },
+      "sbom-sca": {
+        "total": 47,
+        "unique_package_advisory": 47
+      },
+      "components": 632
+    },
+    "after": {
+      "sca": {
+        "total": 0,
+        "unique_package_advisory": 0
+      },
+      "image-scan": {
+        "total": 344,
+        "unique_package_advisory": 344
+      },
+      "sbom-sca": {
+        "total": 37,
+        "unique_package_advisory": 37
+      },
+      "components": 631
+    }
+  }
+}

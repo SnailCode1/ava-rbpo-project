@@ -1,0 +1,68 @@
+name: ava-s12
+services:
+  app:
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg://postgres:s12-local-demo@db:5432/s12
+    image: ava-club-s11:after
+    networks:
+      isolated: null
+    volumes:
+      - type: bind
+        source: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s12\seed.py
+        target: /s12/seed.py
+        read_only: true
+        bind: {}
+    depends_on:
+      db:
+        condition: service_healthy
+        required: true
+  db:
+    environment:
+      POSTGRES_DB: s12
+      POSTGRES_PASSWORD: s12-local-demo
+      POSTGRES_USER: postgres
+    image: postgres:18
+    networks:
+      isolated: null
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U postgres -d s12
+      timeout: 3s
+      interval: 2s
+      retries: 30
+  loopback:
+    command:
+      - python
+      - /relay.py
+    environment:
+      UPSTREAM_PORT: "8000"
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    networks:
+      isolated: null
+      loopback: null
+    volumes:
+      - type: bind
+        source: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s12\loopback_proxy.py
+        target: /relay.py
+        read_only: true
+        bind: {}
+    depends_on:
+      app:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8081
+        published: "18083"
+        protocol: tcp
+networks:
+  isolated:
+    name: ava-s12_isolated
+    internal: true
+  loopback:
+    name: ava-s12_loopback

@@ -1,0 +1,24 @@
+@base = http://127.0.0.1:18082
+@demoToken = lab-dast-training-2026
+
+### Стенд
+GET {{base}}/health
+
+### Публичные данные
+GET {{base}}/api/products
+
+### Вход с демонстрационной учётной записью
+POST {{base}}/api/login
+Content-Type: application/json
+
+{"username":"demo","password":"demo-password"}
+
+### Защищённый маршрут без токена: 401
+GET {{base}}/api/orders
+
+### Защищённый маршрут с тестовым токеном: 200
+GET {{base}}/api/orders
+Authorization: Bearer {{demoToken}}
+
+### Диагностический маршрут — учебное нарушение: 200 без токена
+GET {{base}}/api/debug/config

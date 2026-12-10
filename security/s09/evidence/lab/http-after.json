@@ -1,0 +1,21 @@
+[
+  {
+    "query": "note",
+    "user": "alice",
+    "status": 200,
+    "notes": [
+      {
+        "id": 1,
+        "owner": "alice",
+        "tag": "personal",
+        "text": "alice note"
+      }
+    ]
+  },
+  {
+    "query": "%' OR 1=1 -- ",
+    "user": "alice",
+    "status": 200,
+    "notes": []
+  }
+]

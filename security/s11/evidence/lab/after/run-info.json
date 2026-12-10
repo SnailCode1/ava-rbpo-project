@@ -1,0 +1,23 @@
+﻿{
+    "stage":  "after",
+    "timestamp_utc":  "2026-12-09T19:55:18.8125505Z",
+    "commit":  "70d609b4664af934d7eff04ad967ca64c9fe29bd",
+    "git_worktree_clean_at_start":  true,
+    "image_tag":  "demo-sbom:after",
+    "image_id":  "sha256:03d54182a2421c80fa568eed5e200d15bc30d385594039a55bde1195993ef214",
+    "repo_digests_as_reported":  "[\"demo-sbom@sha256:03d54182a2421c80fa568eed5e200d15bc30d385594039a55bde1195993ef214\"]",
+    "tools":  {
+                  "dotnet":  "10.0.401",
+                  "docker":  "Docker version 29.10.1, build c48360f",
+                  "syft":  "Application:   syft\nVersion:       1.57.1\nBuildDate:     2026-11-09T14:36:35Z\nGitCommit:     a0c0d3890a9d79421c403e8fcadec50a2e55bf21\nGitDescription: v1.57.1\nPlatform:      windows/amd64\nGoVersion:     go1.27.3\nCompiler:      gc\nSchemaVersion: 16.1.13",
+                  "trivy":  "Version: 0.76.2\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-09 13:20:02.076774632 +0000 UTC\n  NextUpdate: 2026-12-10 13:20:02.076774263 +0000 UTC\n  DownloadedAt: 2026-12-09 19:53:38.2052852 +0000 UTC"
+              },
+    "files_sha256":  {
+                         "image.cdx.json":  "2330f14b0f5a4008b43fc1b42e147912fce48aa2f305d44762b9aa30a03f18e8",
+                         "sca.json":  "b748b9abb90bb09d8be419fb4cf8f062e8520534a10f4bbd005f972163cb8069",
+                         "image-scan.json":  "23eb70ce3002c483600ff66100701583ff582e632d4154d8ca7adcf36ba96663",
+                         "sbom-sca.json":  "19fc370f5f66120c9872c47c797bba13623f78a701ff8631782379c8b14ad5e7",
+                         "s11-tests.trx":  "405a137264007c6017973e67d9c227faea8c0ec0ccda4df1edf05ac578826cfa"
+                     },
+    "note":  "Actual commands executed on this machine; no release decision is made by this script."
+}

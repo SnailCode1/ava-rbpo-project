@@ -1,0 +1,8 @@
+  NotesApi -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\src\NotesApi\bin\Debug\net10.0\NotesApi.dll
+  NotesApi.Tests -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll
+Тестовый запуск для C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\lab\tests\NotesApi.Tests\bin\Debug\net10.0\NotesApi.Tests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Внимание! Перезапись файла с результатами: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\evidence\lab\tests-after.trx
+Файл результатов: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\security\s09\evidence\lab\tests-after.trx
+
+Пройден!   : не пройдено     0, пройдено     5, пропущено     0, всего     5, длительность 289 ms. - NotesApi.Tests.dll (net10.0)

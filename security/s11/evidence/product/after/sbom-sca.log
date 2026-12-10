@@ -1,0 +1,9 @@
+2026-12-09T22:56:09+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:56:09+03:00	INFO	Detected SBOM format	format="cyclonedx-json"
+2026-12-09T22:56:09+03:00	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-09T22:56:09+03:00	WARN	Recommend using Trivy to generate SBOMs
+2026-12-09T22:56:09+03:00	INFO	Detected OS	family="debian" version="12.15"
+2026-12-09T22:56:09+03:00	INFO	[debian] Detecting vulnerabilities...	os_version="12" pkg_num=106
+2026-12-09T22:56:09+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T22:56:09+03:00	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-09T22:56:09+03:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.

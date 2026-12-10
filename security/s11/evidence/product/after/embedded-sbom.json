@@ -1,0 +1,11 @@
+[
+  {
+    "path": "/usr/local/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json",
+    "components": [
+      {
+        "name": "setuptools",
+        "version": "70.3.0"
+      }
+    ]
+  }
+]

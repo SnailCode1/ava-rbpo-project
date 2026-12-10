@@ -1,0 +1,6 @@
+lab/**/bin/
+lab/**/obj/
+lab/.git/
+lab/reports/
+.work/
+__pycache__/

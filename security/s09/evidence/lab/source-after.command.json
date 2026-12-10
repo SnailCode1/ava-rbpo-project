@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s09\\lab\\scripts\\record-source.ps1",
+    "-Label",
+    "after"
+  ],
+  "exit_code": 0
+}

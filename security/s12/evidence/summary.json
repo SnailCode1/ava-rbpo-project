@@ -1,0 +1,96 @@
+{
+  "lab": {
+    "before": {
+      "anon": {
+        "zap_version": "2.17.1",
+        "alerts": 3,
+        "plugin_ids": [
+          "10021",
+          "10111",
+          "10112"
+        ]
+      },
+      "auth": {
+        "zap_version": "2.17.1",
+        "alerts": 3,
+        "plugin_ids": [
+          "10021",
+          "10111",
+          "10112"
+        ]
+      }
+    },
+    "after": {
+      "anon": {
+        "zap_version": "2.17.1",
+        "alerts": 2,
+        "plugin_ids": [
+          "10111",
+          "10112"
+        ]
+      },
+      "auth": {
+        "zap_version": "2.17.1",
+        "alerts": 2,
+        "plugin_ids": [
+          "10111",
+          "10112"
+        ]
+      }
+    }
+  },
+  "product": {
+    "before": {
+      "anon": {
+        "zap_version": "2.17.1",
+        "alerts": 1,
+        "plugin_ids": [
+          "10021"
+        ]
+      },
+      "client": {
+        "zap_version": "2.17.1",
+        "alerts": 1,
+        "plugin_ids": [
+          "10021"
+        ]
+      },
+      "employee": {
+        "zap_version": "2.17.1",
+        "alerts": 1,
+        "plugin_ids": [
+          "10021"
+        ]
+      },
+      "admin": {
+        "zap_version": "2.17.1",
+        "alerts": 1,
+        "plugin_ids": [
+          "10021"
+        ]
+      }
+    },
+    "after": {
+      "anon": {
+        "zap_version": "2.17.1",
+        "alerts": 0,
+        "plugin_ids": []
+      },
+      "client": {
+        "zap_version": "2.17.1",
+        "alerts": 0,
+        "plugin_ids": []
+      },
+      "employee": {
+        "zap_version": "2.17.1",
+        "alerts": 0,
+        "plugin_ids": []
+      },
+      "admin": {
+        "zap_version": "2.17.1",
+        "alerts": 0,
+        "plugin_ids": []
+      }
+    }
+  }
+}

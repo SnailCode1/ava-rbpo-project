@@ -1,0 +1,12 @@
+{
+  "change": "Removed source comments; logic unchanged",
+  "sha256": {
+    "scripts/record-source.ps1": "1e6082e4a7d15dd7f598cc0c94733bf0f5c74e535dfb58cd718907f001db5954",
+    "scripts/scan-sast.ps1": "7089a4c40226b62066d9884af0515a74f045a7bfe9cd7d33ef5ae2f68cc12867",
+    "scripts/scan-secrets.ps1": "939ac0519fd15d92ca4ac773c07c85eb03fda38496a2c6d2e444f5fd96234b7f",
+    "src/NotesApi/NotesRepository.cs": "7d40009b4fcaf38dcc76df4f1b0de13d8218130b2a29ed199b66bfbf8ec3f393",
+    "src/NotesApi/Program.cs": "17b7faa8dfa0c022cc9bc96867a5a6eb0e82bc63c635794010690df03b2989ed",
+    "src/NotesApi/Signals.cs": "46001c253eb5fec97a7a5bc8b8b177c8ed122697405248048cca20aa336c22c3",
+    "tests/NotesApi.Tests/NotesTests.cs": "71cf82c31e9482727144019679be5efec6575187151d63d992ac56cc31689a70"
+  }
+}

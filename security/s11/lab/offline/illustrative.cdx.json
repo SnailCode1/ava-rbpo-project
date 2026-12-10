@@ -1,0 +1,44 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "demo-sbom-illustration",
+      "version": "TRAINING-ONLY",
+      "bom-ref": "app-training-only"
+    },
+    "properties": [
+      {"name": "rbpo:provenance", "value": "MANUALLY AUTHORED TEACHING FIXTURE; NOT A SCAN; NOT A REAL BUILD"},
+      {"name": "rbpo:artifact-id", "value": "NONE — illustrated component relationships only"}
+    ]
+  },
+  "components": [
+    {
+      "type": "library", "name": "Newtonsoft.Json", "version": "12.0.3",
+      "bom-ref": "pkg:nuget/Newtonsoft.Json@12.0.3",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.3"
+    },
+    {
+      "type": "library", "name": "System.Drawing.Common", "version": "4.7.0",
+      "bom-ref": "pkg:nuget/System.Drawing.Common@4.7.0",
+      "purl": "pkg:nuget/System.Drawing.Common@4.7.0"
+    },
+    {
+      "type": "library", "name": "Microsoft.Win32.SystemEvents", "version": "4.7.0",
+      "bom-ref": "pkg:nuget/Microsoft.Win32.SystemEvents@4.7.0",
+      "purl": "pkg:nuget/Microsoft.Win32.SystemEvents@4.7.0"
+    }
+  ],
+  "dependencies": [
+    {"ref": "app-training-only", "dependsOn": [
+      "pkg:nuget/Newtonsoft.Json@12.0.3",
+      "pkg:nuget/System.Drawing.Common@4.7.0"
+    ]},
+    {"ref": "pkg:nuget/System.Drawing.Common@4.7.0", "dependsOn": [
+      "pkg:nuget/Microsoft.Win32.SystemEvents@4.7.0"
+    ]}
+  ]
+}

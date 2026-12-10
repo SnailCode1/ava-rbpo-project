@@ -1,0 +1,195 @@
+Проверка контракта scan-scope.yaml / Compose / двух ZAP-планов пройдена.
+S12 after : сборка приложения, commit=03281ef1e512aaac9a66fcc726307c4131ab49c8, dirty=False
+powershell :  Image lab-dast:local Building 
+строка:8 знак:313
++ ... 3c8f9437c'; powershell -NoProfile -ExecutionPolicy Bypass -File .tool ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image lab-dast:local Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 723B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 616B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble
+#3 DONE 0.4s
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-noble
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 134B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 0.0s done
+#7 DONE 0.1s
+
+#8 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd 0.0s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 1.89kB 0.0s done
+#6 DONE 0.0s
+
+#9 [build 2/5] WORKDIR /source
+#9 CACHED
+
+#10 [build 3/5] COPY src/LabDast.Api/ src/LabDast.Api/
+#10 DONE 0.0s
+
+#11 [build 4/5] RUN dotnet restore src/LabDast.Api/LabDast.Api.csproj
+#11 0.701   Determining projects to restore...
+#11 0.947   Restored /source/src/LabDast.Api/LabDast.Api.csproj (in 44 ms).
+#11 DONE 1.0s
+
+#12 [build 5/5] RUN dotnet publish src/LabDast.Api/LabDast.Api.csproj -c Release --no-restore -o /out
+#12 2.214   LabDast.Api -> /source/src/LabDast.Api/bin/Release/net10.0/LabDast.Api.dll
+#12 2.244   LabDast.Api -> /out/
+#12 DONE 2.3s
+
+#13 [stage-1 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /out/ ./
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:c936318baf05243a250451175fb5ecf508357b99cd1eb37b83e7b286694640e2 0.0s done
+#15 exporting config sha256:dc7eff85f9b8ab7038e97801d69c63c1c3a56d9513f2ad8eb789dd285350f46f 0.0s done
+#15 exporting attestation manifest sha256:919fcb9393f0f262ac8ac6396d286a7e65166ea1bfdcfd601e44b69c823e57fe 0.0s done
+#15 exporting manifest list sha256:1d2232e9b0ff54f2f4e5bd1e1bb8ca1fa6cf0892d4363406af4c09e84a6def78 0.0s done
+#15 naming to docker.io/library/lab-dast:local
+#15 naming to docker.io/library/lab-dast:local done
+#15 unpacking to docker.io/library/lab-dast:local 0.0s done
+#15 DONE 0.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image lab-dast:local Built 
+ Container lab-dast-loopback-1 Running 
+ Container lab-dast-app-1 Recreate 
+ Container lab-dast-app-1 Recreated 
+ Container lab-dast-app-1 Starting 
+ Container lab-dast-app-1 Started 
+health: HTTP 200 (ожидали 200)
+X-Content-Type-Options на /health: nosniff
+products: HTTP 200 (ожидали 200)
+login тестового пользователя: HTTP 200 (ожидали 200)
+неверная пара логин-пароль: HTTP 401 (ожидали 401)
+orders без токена: HTTP 401 (ожидали 401)
+orders с тестовым токеном: HTTP 200 (ожидали 200)
+debug без токена (намеренный дефект): HTTP 200 (ожидали 200)
+Пробные запросы соответствуют выбранной учебной версии.
+Запуск ZAP: zap-anon
+ Container lab-dast-app-1 Running 
+ Container lab-dast-zap-anon-run-ba104de535c6 Creating 
+ Container lab-dast-zap-anon-run-ba104de535c6 Created 
+Found Java version 17.0.21.1
+Available memory: 15545 MB
+Using JVM args: -Xmx3886m
+284 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+343 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+344 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+344 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+344 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Dec 09, 2026 8:37:50 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job openapi set apiFile = /zap/wrk/openapi.yaml
+Job openapi set targetUrl = http://app:8080
+Job openapi set context = lab
+Job openapi set maxMessages = 20
+Job requestor set name = anonymous-health
+Job requestor set url = http://app:8080/health
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = anonymous-orders-denied
+Job requestor set url = http://app:8080/api/orders
+Job requestor set method = GET
+Job requestor set responseCode = 401
+Job requestor set name = anonymous-debug-exposed
+Job requestor set url = http://app:8080/api/debug/config
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job passiveScan-wait set maxDuration = 2
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/reports
+Job report set reportFile = anon.json
+Job report set reportTitle = lab-dast anonymous DAST
+Job report set displayReport = false
+Job openapi started
+Job openapi added 5 URLs
+Job openapi finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://app:8080/health
+Job requestor requesting URL http://app:8080/api/orders
+Job requestor requesting URL http://app:8080/api/debug/config
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job report started
+Job report generated report /zap/wrk/reports/anon.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Запуск ZAP: zap-auth
+ Container lab-dast-app-1 Running 
+ Container lab-dast-zap-auth-run-882f712b5714 Creating 
+ Container lab-dast-zap-auth-run-882f712b5714 Created 
+Found Java version 17.0.21.1
+Available memory: 15545 MB
+Using JVM args: -Xmx3886m
+305 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+375 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+376 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+377 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+377 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Dec 09, 2026 8:38:04 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job openapi set apiFile = /zap/wrk/openapi.yaml
+Job openapi set targetUrl = http://app:8080
+Job openapi set context = lab
+Job openapi set maxMessages = 20
+Job requestor set name = authenticated-health
+Job requestor set url = http://app:8080/health
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = authenticated-orders-allowed
+Job requestor set url = http://app:8080/api/orders
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = authenticated-debug
+Job requestor set url = http://app:8080/api/debug/config
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job passiveScan-wait set maxDuration = 2
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/reports
+Job report set reportFile = auth.json
+Job report set reportTitle = lab-dast authenticated DAST
+Job report set displayReport = false
+Job openapi started
+Job openapi added 5 URLs
+Job openapi finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://app:8080/health
+Job requestor requesting URL http://app:8080/api/orders
+Job requestor requesting URL http://app:8080/api/debug/config
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job report started
+Job report generated report /zap/wrk/reports/auth.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Готово: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s12\lab-dast\evidence\after
+Следующий шаг: .\scripts\read-alerts.ps1 -Stage  after

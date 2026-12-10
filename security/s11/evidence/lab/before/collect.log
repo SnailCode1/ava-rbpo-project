@@ -1,0 +1,308 @@
+[1/7] SDK, restore, tests. Revision 0883f0590da597ad8b0bc69fb371947a1b7e075c
+  Определение проектов для восстановления...
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1903: У пакета "Newtonsoft.Json" 12.0.3 есть известная уязвимость https://github.com/advisories/GHSA-5crp-9r3c-p9vr (уровень серьезности: высокий) [C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj]
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический) [C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj]
+  Все проекты обновлены для восстановления.
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\DemoSbom.Tests.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1903: У пакета "Newtonsoft.Json" 12.0.3 есть известная уязвимость https://github.com/advisories/GHSA-5crp-9r3c-p9vr (уровень серьезности: высокий)
+C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\DemoSbom.Api.csproj : warning NU1904: У пакета "System.Drawing.Common" 4.7.0 есть известная уязвимость https://github.com/advisories/GHSA-rxg9-xrhp-64gj (уровень серьезности: критический)
+  DemoSbom.Api -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\src\DemoSbom.Api\bin\Release\net10.0\DemoSbom.Api.dll
+  DemoSbom.Tests -> C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\bin\Release\net10.0\DemoSbom.Tests.dll
+Тестовый запуск для C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\tests\DemoSbom.Tests\bin\Release\net10.0\DemoSbom.Tests.dll (.NETCoreApp,Version=v10.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Файл результатов: C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\reports\before\s11-tests.trx
+
+Пройден!   : не пройдено     0, пройдено     3, пропущено     0, всего     3, длительность 186 ms. - DemoSbom.Tests.dll (net10.0)
+[2/7] Docker image demo-sbom:before
+powershell : #0 building with "desktop-linux" instance using docker driver
+строка:10 знак:605
++ ... e('\','/'); powershell -NoProfile -ExecutionPolicy Bypass -File .tool ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble
+#2 DONE 3.2s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-noble
+#3 DONE 3.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 173B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50
+bcd 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564
+830cd7
+#7 ...
+
+#5 [internal] load build context
+#5 transferring context: 3.60kB done
+#5 DONE 0.1s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564
+830cd7 0.0s done
+#7 DONE 0.4s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 DONE 0.5s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 0B / 13.13MB 0.3s
+#7 sha256:ecde3b802e7103e1ba85b4bc69a85b8c381e7408113c5e7b577b8379f8fa87d2 0B / 156B 0.2s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 0B / 37.60MB 0.2s
+#7 sha256:2238e23a2ca9c48cd50b7aa3f3de1f547f2f5f1e250ff1b0286ebfffeb118776 0B / 3.62kB 0.2s
+#7 sha256:ecde3b802e7103e1ba85b4bc69a85b8c381e7408113c5e7b577b8379f8fa87d2 156B / 156B 0.6s done
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 3.15MB / 13.13MB 0.8s
+#7 sha256:2238e23a2ca9c48cd50b7aa3f3de1f547f2f5f1e250ff1b0286ebfffeb118776 3.62kB / 3.62kB 0.9s done
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 0B / 19.59MB 0.2s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 6.29MB / 13.13MB 1.1s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 7.34MB / 13.13MB 1.2s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 0B / 29.79MB 0.2s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 8.39MB / 13.13MB 1.4s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 9.44MB / 13.13MB 2.0s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 1.05MB / 19.59MB 1.4s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 10.49MB / 13.13MB 2.4s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 2.10MB / 37.60MB 2.3s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 2.10MB / 29.79MB 1.4s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 2.10MB / 19.59MB 1.8s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 11.53MB / 13.13MB 2.9s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 3.15MB / 19.59MB 2.3s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 4.19MB / 29.79MB 2.0s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 12.58MB / 13.13MB 3.2s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 4.19MB / 37.60MB 3.0s
+#7 sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 13.13MB / 13.13MB 3.2s done
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 4.19MB / 19.59MB 2.7s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 6.29MB / 29.79MB 2.6s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 5.24MB / 19.59MB 3.0s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 6.29MB / 19.59MB 3.2s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 8.39MB / 29.79MB 3.0s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 7.34MB / 19.59MB 3.5s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 6.29MB / 37.60MB 4.2s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 10.49MB / 29.79MB 3.3s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 12.58MB / 29.79MB 3.6s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 8.39MB / 19.59MB 4.2s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 14.68MB / 29.79MB 4.2s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 9.44MB / 19.59MB 4.7s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 8.39MB / 37.60MB 5.6s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 10.49MB / 19.59MB 5.0s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 11.53MB / 19.59MB 5.4s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 10.49MB / 37.60MB 6.3s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 12.58MB / 19.59MB 6.0s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 16.78MB / 29.79MB 5.7s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 13.63MB / 19.59MB 6.5s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 12.58MB / 37.60MB 7.2s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 14.68MB / 19.59MB 6.8s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 18.87MB / 29.79MB 6.6s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 14.68MB / 37.60MB 7.8s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 15.73MB / 19.59MB 7.2s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 16.78MB / 19.59MB 7.7s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 20.97MB / 29.79MB 7.5s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 16.78MB / 37.60MB 8.7s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 17.83MB / 19.59MB 8.6s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 23.07MB / 29.79MB 8.3s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 18.87MB / 19.59MB 9.0s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 18.87MB / 37.60MB 9.8s
+#7 sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 19.59MB / 19.59MB 9.1s done
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 25.17MB / 29.79MB 9.2s
+#7 ...
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 sha256:b8433e5ee4663053958d0d1710f8a5147720d6b2b74bc40c0f8c223d121526be 13.63MB / 18.46MB 6.9s
+#6 sha256:eeffe05404afbc64536d6a0306e1054fdb4f48e172ce868e65b99bc007500e3a 0B / 544B 0.3s
+#6 sha256:eeffe05404afbc64536d6a0306e1054fdb4f48e172ce868e65b99bc007500e3a 544B / 544B 0.4s done
+#6 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 20.97MB / 37.60MB 11.0s
+#7 sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 27.26MB / 29.79MB 10.1s
+#7 extracting sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 23.07MB / 37.60MB 12.3s
+#7 extracting sha256:d201034a54c9cf72e0156ad37f93430957b15aa22a7c96a4beafb2a9d66217f4 1.2s done
+#7 extracting sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 25.17MB / 37.60MB 13.7s
+#7 extracting sha256:399dbc812a1338a2c7a830c1a71f93729f1644976c1683a12bc1341ab18eef4c 0.7s done
+#7 extracting sha256:2238e23a2ca9c48cd50b7aa3f3de1f547f2f5f1e250ff1b0286ebfffeb118776 0.0s done
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 27.26MB / 37.60MB 15.0s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 29.36MB / 37.60MB 16.2s
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 31.46MB / 37.60MB 17.1s
+#7 ...
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 sha256:b8433e5ee4663053958d0d1710f8a5147720d6b2b74bc40c0f8c223d121526be 18.46MB / 18.46MB 9.5s done
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 11.53MB / 18.60MB 7.7s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 16.78MB / 197.40MB 5.6s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 8.39MB / 24.50MB 5.0s
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 12.58MB / 18.60MB 8.1s
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 13.63MB / 18.60MB 8.9s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 10.49MB / 24.50MB 6.5s
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 14.68MB / 18.60MB 9.3s
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 15.73MB / 18.60MB 10.1s
+#6 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 37.60MB / 37.60MB 20.0s done
+#7 extracting sha256:72f2add8a82672f83bdc70fb9fc0ab9b0638e0fd91eddca4115e9824f43da382 0.4s done
+#7 extracting sha256:ecde3b802e7103e1ba85b4bc69a85b8c381e7408113c5e7b577b8379f8fa87d2 0.0s done
+#7 DONE 20.9s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 12.58MB / 24.50MB 7.7s
+#6 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42
+e53a5666564830cd7
+#7 extracting sha256:a453e84ede7066e0567330c26439f9487a847e9c8db2a6eddab69044823c67a9 0.2s done
+#7 DONE 21.0s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 16.78MB / 18.60MB 10.4s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 27.26MB / 197.40MB 8.4s
+#6 ...
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 DONE 0.3s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 17.83MB / 18.60MB 10.8s
+#6 sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 18.60MB / 18.60MB 11.1s done
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 14.68MB / 24.50MB 8.7s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 16.78MB / 24.50MB 9.6s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 18.87MB / 24.50MB 10.5s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 20.97MB / 24.50MB 11.3s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 37.75MB / 197.40MB 12.3s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 23.07MB / 24.50MB 12.2s
+#6 sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 24.50MB / 24.50MB 12.5s done
+#6 extracting sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd
+#6 extracting sha256:317db7eedcf944b0968b19f489d2e2b2666e23d5f32f21fbab026b291b4deebd 0.8s done
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 48.23MB / 197.40MB 16.1s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 58.72MB / 197.40MB 20.7s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 69.21MB / 197.40MB 24.9s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 79.69MB / 197.40MB 29.4s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 90.18MB / 197.40MB 33.5s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 100.66MB / 197.40MB 37.4s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 111.15MB / 197.40MB 42.0s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 121.63MB / 197.40MB 46.2s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 132.12MB / 197.40MB 51.0s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 142.61MB / 197.40MB 55.8s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 153.09MB / 197.40MB 60.8s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 163.58MB / 197.40MB 65.0s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 174.06MB / 197.40MB 69.5s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 178.26MB / 197.40MB 74.6s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 179.31MB / 197.40MB 79.7s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 180.36MB / 197.40MB 84.8s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 181.40MB / 197.40MB 89.9s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 182.45MB / 197.40MB 95.0s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 183.50MB / 197.40MB 100.1s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 184.55MB / 197.40MB 105.2s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 185.60MB / 197.40MB 110.3s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 185.60MB / 197.40MB 115.4s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 187.70MB / 197.40MB 120.5s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 196.08MB / 197.40MB 125.6s
+#6 sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 197.40MB / 197.40MB 126.0s done
+#6 extracting sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930
+#6 extracting sha256:229e7894310ffcf5f36e0bb39d91c43519bc08cfbf9fafffad0d29a15d508930 2.8s done
+#6 DONE 141.5s
+
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1
+edf89ae50bcd
+#6 extracting sha256:b39f0908d4bd79ca27180e237f41e55c04cc8e8a8342677e7b7a290e022baa80 0.1s done
+#6 extracting sha256:eeffe05404afbc64536d6a0306e1054fdb4f48e172ce868e65b99bc007500e3a 0.0s done
+#6 extracting sha256:b8433e5ee4663053958d0d1710f8a5147720d6b2b74bc40c0f8c223d121526be
+#6 extracting sha256:b8433e5ee4663053958d0d1710f8a5147720d6b2b74bc40c0f8c223d121526be 0.3s done
+#6 DONE 141.9s
+
+#9 [build 2/5] WORKDIR /source
+#9 DONE 0.5s
+
+#10 [build 3/5] COPY src/DemoSbom.Api/ src/DemoSbom.Api/
+#10 DONE 0.1s
+
+#11 [build 4/5] RUN dotnet restore src/DemoSbom.Api/DemoSbom.Api.csproj
+#11 0.920   Determining projects to restore...
+#11 4.939 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1903: Package 'Newtonsoft.Json' 12.0.3 has a known h
+igh severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr
+#11 4.939 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1904: Package 'System.Drawing.Common' 4.7.0 has a kn
+own critical severity vulnerability, https://github.com/advisories/GHSA-rxg9-xrhp-64gj
+#11 5.001   Restored /source/src/DemoSbom.Api/DemoSbom.Api.csproj (in 3.88 sec).
+#11 DONE 5.1s
+
+#12 [build 5/5] RUN dotnet publish src/DemoSbom.Api/DemoSbom.Api.csproj -c Release --no-restore -o /out
+#12 0.877 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1903: Package 'Newtonsoft.Json' 12.0.3 has a known h
+igh severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr
+#12 0.877 /source/src/DemoSbom.Api/DemoSbom.Api.csproj : warning NU1904: Package 'System.Drawing.Common' 4.7.0 has a kn
+own critical severity vulnerability, https://github.com/advisories/GHSA-rxg9-xrhp-64gj
+#12 2.489   DemoSbom.Api -> /source/src/DemoSbom.Api/bin/Release/net10.0/DemoSbom.Api.dll
+#12 2.521   DemoSbom.Api -> /out/
+#12 DONE 2.6s
+
+#13 [stage-1 3/3] COPY --from=build /out/ ./
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.3s done
+#14 exporting manifest sha256:c7ebef463875e80ac583e7b357269b575fca6376c60cdbd0f7d4a2d7c071e915 0.0s done
+#14 exporting config sha256:86710e96d6815ab4cf8968e4f10ecb6bcdee38078524373a07044fb69b7cb435 0.0s done
+#14 exporting attestation manifest sha256:b22c648331a30ba9680f9ce8c5b9675da0f66806971560158d42bededba934d2
+#14 exporting attestation manifest sha256:b22c648331a30ba9680f9ce8c5b9675da0f66806971560158d42bededba934d2 0.0s done
+#14 exporting manifest list sha256:aa45874505d4a3660b6eae3f58d721eda670cc15e54ba9c765e13ae6d9556700 0.0s done
+#14 naming to docker.io/library/demo-sbom:before done
+#14 unpacking to docker.io/library/demo-sbom:before 0.1s done
+#14 DONE 0.6s
+[3/7] CycloneDX SBOM of the same image
+[4/7] SCA from NuGet lock graph
+2026-12-09T22:54:01+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:54:01+03:00	INFO	Number of language-specific files	num=2
+2026-12-09T22:54:01+03:00	INFO	[dotnet-core] Detecting vulnerabilities...
+2026-12-09T22:54:01+03:00	INFO	[nuget] Detecting vulnerabilities...
+[5/7] Image vulnerabilities
+2026-12-09T22:54:01+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:54:03+03:00	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-09T22:54:03+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=97
+2026-12-09T22:54:03+03:00	INFO	Number of language-specific files	num=3
+2026-12-09T22:54:03+03:00	INFO	[dotnet-core] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+[6/7] Scan of third-party CycloneDX (comparison, may differ)
+2026-12-09T22:54:04+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T22:54:04+03:00	INFO	Detected SBOM format	format="cyclonedx-json"
+2026-12-09T22:54:04+03:00	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-09T22:54:04+03:00	WARN	Recommend using Trivy to generate SBOMs
+2026-12-09T22:54:04+03:00	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-09T22:54:04+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=100
+2026-12-09T22:54:04+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T22:54:04+03:00	INFO	[nuget] Detecting vulnerabilities...
+[7/7] Record real metadata and result hashes
+Успешно созданы реальные результаты в C:\Users\user\дз по рбпо1\ava-rbpo-project-snailcode1\.tools-s09\s11\demo-sbom\reports\before. Image ID: sha256:aa45874505d4a3660b6eae3f58d721eda670cc15e54ba9c765e13ae6d9556700

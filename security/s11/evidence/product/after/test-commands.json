@@ -1,0 +1,76 @@
+[
+  {
+    "step": "test-network",
+    "argv": [
+      "docker",
+      "network",
+      "create",
+      "s11-test-c4a2e546e53e"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "test-postgres",
+    "argv": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "s11-db-c4a2e546e53e",
+      "--network",
+      "s11-test-c4a2e546e53e",
+      "-e",
+      "POSTGRES_PASSWORD=s11-local-test",
+      "-e",
+      "POSTGRES_DB=s11",
+      "postgres:18"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "tests",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--user",
+      "0",
+      "--network",
+      "s11-test-c4a2e546e53e",
+      "-e",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "-e",
+      "TEST_DATABASE_URL=postgresql+psycopg://postgres:s11-local-test@s11-db-c4a2e546e53e:5432/s11",
+      "--mount",
+      "type=bind,source=C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\product,target=/work,readonly",
+      "--mount",
+      "type=bind,source=C:\\Users\\user\\\u0434\u0437 \u043f\u043e \u0440\u0431\u043f\u043e1\\ava-rbpo-project-snailcode1\\security\\s11\\evidence\\product\\after,target=/evidence",
+      "--entrypoint",
+      "sh",
+      "sha256:ff5073b58bc565e0ed89bc7bf62266c141d1ebb34e11ac3c95d24b0bfd2380cc",
+      "-c",
+      "python -m pip install --no-cache-dir -c /evidence/requirements-runtime.txt \"pytest>=8.3,<9\" \"httpx>=0.28,<1\" && python -m pip list --format=json > /evidence/test-environment.json && cd /work && python -m pytest -p no:cacheprovider --junitxml=/evidence/tests.xml"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "test-db-remove",
+    "argv": [
+      "docker",
+      "rm",
+      "-f",
+      "s11-db-c4a2e546e53e"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "test-network-remove",
+    "argv": [
+      "docker",
+      "network",
+      "rm",
+      "s11-test-c4a2e546e53e"
+    ],
+    "exit_code": 0
+  }
+]

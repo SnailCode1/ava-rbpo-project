@@ -1,0 +1,79 @@
+{
+  "env": {
+    "contexts": [
+      {
+        "name": "product",
+        "urls": [
+          "http://app:8000"
+        ],
+        "includePaths": [
+          "http://app:8000/api/v1/.*"
+        ]
+      }
+    ],
+    "parameters": {
+      "failOnError": true,
+      "failOnWarning": true,
+      "progressToStdout": true
+    }
+  },
+  "jobs": [
+    {
+      "type": "requestor",
+      "requests": [
+        {
+          "name": "admin-0",
+          "url": "http://app:8000/api/v1/health/live",
+          "method": "GET",
+          "responseCode": 200
+        },
+        {
+          "name": "admin-1",
+          "url": "http://app:8000/api/v1/health/ready",
+          "method": "GET",
+          "responseCode": 200
+        },
+        {
+          "name": "admin-2",
+          "url": "http://app:8000/api/v1/membership-plans",
+          "method": "GET",
+          "responseCode": 200
+        },
+        {
+          "name": "admin-3",
+          "url": "http://app:8000/api/v1/users/me",
+          "method": "GET",
+          "responseCode": 200
+        },
+        {
+          "name": "admin-4",
+          "url": "http://app:8000/api/v1/users/1",
+          "method": "GET",
+          "responseCode": 200
+        },
+        {
+          "name": "admin-5",
+          "url": "http://app:8000/api/v1/admin/membership-plans",
+          "method": "GET",
+          "responseCode": 200
+        }
+      ]
+    },
+    {
+      "type": "passiveScan-wait",
+      "parameters": {
+        "maxDuration": 2
+      }
+    },
+    {
+      "type": "report",
+      "parameters": {
+        "template": "traditional-json",
+        "reportDir": "/zap/wrk/reports",
+        "reportFile": "admin.json",
+        "reportTitle": "S12 product admin",
+        "displayReport": false
+      }
+    }
+  ]
+}

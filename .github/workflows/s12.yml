@@ -1,0 +1,42 @@
+name: S12 passive DAST
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - product/**
+      - security/s12/**
+      - .github/workflows/s12.yml
+  pull_request:
+    paths:
+      - product/**
+      - security/s12/**
+      - .github/workflows/s12.yml
+
+permissions:
+  contents: read
+
+jobs:
+  dast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Prepare images
+        run: |
+          docker build -f security/s11/Dockerfile -t ava-club-s11:after product
+          docker pull zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+      - name: Original application
+        run: python security/s12/collect.py --stage before --zap-image zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+      - name: Application with security header
+        run: python security/s12/collect.py --stage after --fixed --zap-image zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: s12-${{ github.sha }}
+          path: security/s12/evidence/product/
+          if-no-files-found: error
+          retention-days: 30

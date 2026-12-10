@@ -1,0 +1,24 @@
+﻿{
+    "stage":  "after",
+    "capturedAtUtc":  "2026-12-09T20:38:16.0995471Z",
+    "gitCommit":  "03281ef1e512aaac9a66fcc726307c4131ab49c8",
+    "gitWorkingTreeDirty":  false,
+    "appImageId":  "sha256:1d2232e9b0ff54f2f4e5bd1e1bb8ca1fa6cf0892d4363406af4c09e84a6def78",
+    "zapImageReference":  "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "zapImageId":  "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "dockerComposeVersion":  "Docker Compose version v5.8.1",
+    "sourceSha256":  {
+                         "compose.yaml":  "F1D1483F36C19FB8443611847052A5C547A60891E14097C0B3525C15638A0C3E",
+                         "src/LabDast.Api/Program.cs":  "F06DBD05E6B25D160EA4723AE8BDD102AF98C657ABC4A8183504D706E0E94E8C",
+                         "zap/plan-anon.yaml":  "A05AFBB6618722CC596861DDBCF787688AC629DC5C38DE2FC36A1BACD827E976",
+                         "zap/plan-auth.yaml":  "EF6A6290F51E3974D964914682879918198316102DFEFA035C8E05E5B9737973",
+                         "zap/openapi.yaml":  "D1899ADC0A862985A479B6921B1C8FB6F26D8AA08FA4438F1FD2B7DF3AD0354D"
+                     },
+    "reportSha256":  {
+                         "auth.json":  "DA5B5AE480565B6A248F176957FDA44334D3B25BB4CF5F99420E79C3F1102FBF",
+                         "anon.json":  "5B9D2567F08044B9EF93B77931D7314F2185AF3CCA7B55F0D7BB2A59EEDD11CD"
+                     },
+    "scanScope":  "http://app:8080/(health|api/.*)",
+    "authMode":  "Bearer demo token (test only)",
+    "note":  "Scanner reports are raw ZAP output; decisions must be verified manually. No release gate at S12."
+}
