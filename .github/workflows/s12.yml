@@ -27,16 +27,14 @@ jobs:
           python-version: '3.12'
       - name: Prepare images
         run: |
-          docker build -f security/s11/Dockerfile -t ava-club-s11:after product
+          docker build -t ava-club-s12:ci product
           docker pull zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
-      - name: Original application
-        run: python security/s12/collect.py --stage before --zap-image zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
-      - name: Application with security header
-        run: python security/s12/collect.py --stage after --fixed --zap-image zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+      - name: Verify the product image
+        run: python security/s12/collect.py --stage ci --app-image ava-club-s12:ci --zap-image zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: s12-${{ github.sha }}
-          path: security/s12/evidence/product/
+          path: security/s12/evidence/product/ci/
           if-no-files-found: error
           retention-days: 30

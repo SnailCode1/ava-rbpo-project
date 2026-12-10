@@ -18,7 +18,9 @@ HOST = 'http://127.0.0.1:18083'
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--stage', required=True)
-    parser.add_argument('--fixed', action='store_true')
+    image_options = parser.add_mutually_exclusive_group()
+    image_options.add_argument('--fixed', action='store_true')
+    image_options.add_argument('--app-image', help='Prebuilt product image with security headers')
     parser.add_argument('--zap-image', default='zaproxy/zap-stable')
     args = parser.parse_args()
     if not args.stage.replace('-', '').isalnum():
@@ -31,8 +33,9 @@ def main():
     work.chmod(0o777)
     (work / 'reports').chmod(0o777)
     tokens = []
+    expect_nosniff = args.fixed or args.app_image is not None
     info = {'started_utc': datetime.now(timezone.utc).isoformat(), 'commands': [],
-            'scope': json.loads((HERE / 'scope.json').read_text()), 'fixed': args.fixed}
+            'scope': json.loads((HERE / 'scope.json').read_text()), 'fixed': expect_nosniff}
 
     def redact(data):
         for token in tokens:
@@ -78,11 +81,16 @@ def main():
         if p.is_file() and not any(x in ['evidence', '.work', 'lab', '__pycache__',
                                         '.pytest_cache', '.ruff_cache'] for x in p.parts)
     }
-    info['base_image_id'] = run('base-image', ['docker', 'image', 'inspect',
-                                              'ava-club-s11:after', '--format', '{{.Id}}'])
-    image = 'ava-club-s12:fixed' if args.fixed else 'ava-club-s11:after'
-    if args.fixed:
-        run('build', ['docker', 'build', '-t', image, HERE])
+    if args.app_image is not None:
+        image = args.app_image
+    else:
+        info['base_image_id'] = run('base-image', ['docker', 'image', 'inspect',
+                                                  'ava-club-s11:after', '--format', '{{.Id}}'])
+        image = 'ava-club-s12:fixed' if args.fixed else 'ava-club-s11:after'
+        if args.fixed:
+            run('build', ['docker', 'build', '-t', image, HERE])
+    expected_image_id = run('expected-image', ['docker', 'image', 'inspect',
+                                               image, '--format', '{{.Id}}'])
     compose = ['docker', 'compose', '-p', 'ava-s12', '-f', HERE / 'compose.yaml']
     compose_env = dict(os.environ, S12_APP_IMAGE=image)
     run('compose-config', [*compose, 'config'], compose_env)
@@ -100,6 +108,8 @@ def main():
         users = json.loads(run('seed', [*compose, 'exec', '-T', 'app', 'python', '/s12/seed.py'], compose_env))
         identity = run('container-id', [*compose, 'ps', '-q', 'app'], compose_env)
         info['app_image_id'] = run('app-image', ['docker', 'inspect', '--format', '{{.Image}}', identity])
+        if info['app_image_id'] != expected_image_id:
+            raise RuntimeError('DAST container is not running the selected image')
         info['zap_image_id'] = run('zap-image', ['docker', 'image', 'inspect', args.zap_image,
                                                '--format', '{{.Id}}'])
         info['zap_version'] = run('zap-version', ['docker', 'run', '--rm', '--network', 'none',
@@ -133,7 +143,7 @@ def main():
                 checks.append(reply)
                 assert reply['status'] == expected, (mode, path, reply['status'])
                 has_header = {k.lower(): v for k, v in reply['headers'].items()}.get('x-content-type-options') == 'nosniff'
-                assert has_header == args.fixed, (mode, path, 'nosniff')
+                assert has_header == expect_nosniff, (mode, path, 'nosniff')
             plan = {'env': {'contexts': [{'name': 'product', 'urls': ['http://app:8000'],
                                          'includePaths': ['http://app:8000/api/v1/.*']}],
                             'parameters': {'failOnError': True, 'failOnWarning': True,
