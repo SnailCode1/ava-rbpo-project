@@ -41,7 +41,7 @@ jobs:
           tar -xzf trivy_0.76.2_Linux-64bit.tar.gz trivy
           echo "$RUNNER_TEMP/s11-tools" >> "$GITHUB_PATH"
       - name: Collect SBOM, SCA and image scan
-        run: python security/s11/collect.py --stage ci --dockerfile security/s11/Dockerfile
+        run: python security/s11/collect.py --stage ci
       - name: Test application
         run: python security/s11/test_image.py --stage ci
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

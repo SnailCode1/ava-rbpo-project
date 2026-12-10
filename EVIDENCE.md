@@ -1,3 +1,37 @@
+# Индекс свидетельств к S13
+
+Проверенная версия продукта — [`4574b194015bdbdb43e84c9bc660fe567dd712a4`](https://github.com/SnailCode1/ava-rbpo-project/commit/4574b194015bdbdb43e84c9bc660fe567dd712a4).
+Это черновик индекса перед выбором версии на выпуск. Запуски GitHub Actions от 10 декабря
+2026 года используют один коммит и [один Dockerfile](./product/Dockerfile). Каждый
+запуск собирает свой образ. ID ниже позволяют связать выводы с конкретной сборкой.
+
+| Проверка | Результат и границы | Первичные материалы |
+| --- | --- | --- |
+| Сборка, pytest и запуск Compose | 46 тестов прошли, включая проверки PostgreSQL. `/api/v1/health/live` и `/api/v1/health/ready` вернули HTTP 200. Образ Compose — `sha256:e4386c59d895bba047b809b41fc07edd8c1f222523b790fca10bdb2606848d8d`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294/artifacts/16382716460) с `checked_commit.txt`, `pytest.xml`, `app-image.txt` и HTTP-ответами |
+| S11. SBOM, SCA и сканирование образа | В SCA Python-зависимостей 0 записей. В отчёте Trivy по образу 341 системная запись и 3 записи для setuptools. В отдельной проверке SBOM 31 системная запись. В самом образе прошли 46 тестов. Образ — `sha256:a7f7c927ca16a740b04d6545fd847b97ec4c38db37d65989b462f209b6c2ca12`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253/artifacts/16381274299) с `run-info.json`, `image.cdx.json`, `sca.json`, `image-scan.json`, `sbom-sca.json` и `tests.xml`, [решения по находкам](./FINDINGS.md#результаты-на-версии-4574b19) |
+| S12. Пассивный DAST | Шесть GET-маршрутов проверены без входа и с ролями клиента, сотрудника и администратора. ZAP не выдал предупреждений в четырёх проходах. `nosniff` есть во всех 26 записанных HTTP-ответах. Образ — `sha256:15a4b34dea219e5457dd45a85b7634e8833618c1f764816dc764f87a8bb8a21e`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311/artifacts/16383970219) с `run-info.json`, `http.json` и четырьмя отчётами ZAP, [F-S12-01](./FINDINGS.md#f-s12-01-отсутствовал-nosniff-у-приложения-клуба) |
+| SAST и поиск секретов | Последние сохранённые результаты относятся к прежней проверке S12 на базе `8ab623b`. В её области Bandit выдал два сигнала B105, Gitleaks не нашёл совпадений. Для `4574b19` повтор этих проверок не зафиксирован. | [Версия и команды](./security/s12/evidence/integrated/run-info.json), [Bandit](./security/s12/evidence/integrated/bandit.json), [Gitleaks по файлам](./security/s12/evidence/integrated/secrets-files.json) и [истории](./security/s12/evidence/integrated/secrets-history.json), [решения S09](./FINDINGS.md#f-s09-01-ключ-для-локальной-разработки) |
+
+Ссылки на артефакты S11 и S12 действуют до 9 января 2027 года.
+Область доказательств соответствует указанному коммиту и идентификаторам образов.
+При оформлении решения о выпуске нужно привязать результаты к фактической версии
+кандидата и сохранить отчёты, необходимые для проверки решения.
+
+## Приоритетные угрозы и проверки
+
+Идентификаторы соответствуют [модели угроз](./THREAT_MODEL.md),
+[требованиям](./SECURITY_REQUIREMENTS.md) и [решениям](./SECURITY_SOLUTIONS.md).
+Прогон сборки и pytest выше относится к версии `4574b19`. Расширенная
+проверка истории посещений выполнена отдельно на `15eac97`.
+
+| Угроза, требование, решение | Проверенный сценарий | Свидетельство |
+| --- | --- | --- |
+| T-02, SR-03, D-02 | Расширенный API-тест проверяет точный ID визита в личной истории каждого из двух клиентов. Клиент A получает 403 без записей из истории B, а сотрудник на том же маршруте получает визит B. Локальный прогон `pytest -ra tests/test_visits.py` из `product/` на SQLite дал `7 passed`. | [Изменение теста на `15eac97`](https://github.com/SnailCode1/ava-rbpo-project/commit/15eac9776a50f6ad820046d1b36467d71d8e31e4), [ручная проверка S07 на `1c1c8b1`](#s07-контроль-доступа-к-истории-посещений) |
+| T-03, SR-02, D-01 | API отклоняет операции без нужной роли. В S12 дополнительно проверены коды 401, 403 и 200 на выбранных маршрутах. | [test_plans_memberships.py](./product/tests/test_plans_memberships.py), [HTTP-ответы S12](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311/artifacts/16383970219) |
+| T-04, SR-06 и SR-09, D-03 | Сервис отклоняет недопустимые периоды заморозки. Конкурентные заморозки в PostgreSQL вместе не расходуют больше оставшегося лимита. Попытки задать защищаемые поля выдачи отдельно проверены в S06. | [test_freezes.py](./product/tests/test_freezes.py), [тест конкурентных заморозок](./product/tests/test_postgresql_integration.py), [ручная проверка S06 на `6488385`](#s06-цепочка-подтверждения-свойства-безопасности) |
+| T-05, SR-10, D-03 | Повтор с тем же ключом не создаёт второй визит. Два конкурентных запроса не списывают последнее посещение дважды. | [test_visits.py](./product/tests/test_visits.py), [тесты PostgreSQL](./product/tests/test_postgresql_integration.py) |
+| T-06, SR-08, D-03 и D-04 | При ошибке PostgreSQL после flush API возвращает 503, запись о визите не сохраняется и остаток посещений не меняется. | [Тест отката на PostgreSQL](./product/tests/test_postgresql_integration.py) |
+
 # S06. Цепочка подтверждения свойства безопасности
 
 ## Свойство и механизм

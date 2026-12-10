@@ -159,18 +159,28 @@ def test_visit_history_contains_only_current_clients_visits(
     employee = user_factory("employee@example.com", UserRole.EMPLOYEE)
     client_a = user_factory("a@example.com", UserRole.CLIENT)
     client_b = user_factory("b@example.com", UserRole.CLIENT)
-    _create_membership(session_factory, client_a)
-    _create_membership(session_factory, client_b)
+    employee_headers = auth_headers(employee)
+    visit_ids: dict[int, int] = {}
     for client in (client_a, client_b):
+        _create_membership(session_factory, client)
         response = api_client.post(
             "/api/v1/visits",
             json={"user_id": client.id, "idempotency_key": str(uuid4())},
-            headers=auth_headers(employee),
+            headers=employee_headers,
         )
         assert response.status_code == 201
+        visit_ids[client.id] = response.json()["id"]
 
-    response = api_client.get("/api/v1/visits/me", headers=auth_headers(client_a))
+    for client in (client_a, client_b):
+        response = api_client.get("/api/v1/visits/me", headers=auth_headers(client))
+        assert response.status_code == 200
+        assert [visit["id"] for visit in response.json()] == [visit_ids[client.id]]
 
-    assert response.status_code == 200
-    assert len(response.json()) == 1
-    assert response.json()[0]["membership_id"] != 0
+    staff_path = f"/api/v1/users/{client_b.id}/visits"
+    denied = api_client.get(staff_path, headers=auth_headers(client_a))
+    assert denied.status_code == 403
+    assert denied.json() == {"detail": "Employee role is required"}
+
+    allowed = api_client.get(staff_path, headers=employee_headers)
+    assert allowed.status_code == 200
+    assert [visit["id"] for visit in allowed.json()] == [visit_ids[client_b.id]]

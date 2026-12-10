@@ -15,10 +15,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--stage', choices=['before', 'after'], required=True)
+    parser.add_argument('--stage', choices=['before', 'after', 'ci'], required=True)
     parser.add_argument('--gitleaks', default='gitleaks')
     parser.add_argument('--dll-dir', help='Optional DLL directory for bundled Windows Python')
     args = parser.parse_args()
+    ci_run = args.stage == 'ci'
+    history_ref = 'HEAD' if ci_run else '--all'
+    gitleaks_finding_code = 10 if ci_run else 1
     os.chdir(ROOT)
     output = ROOT / 'security/s09/evidence' / args.stage
     output.mkdir(parents=True, exist_ok=True)
@@ -43,7 +46,7 @@ def main():
         'commit': git('rev-parse', 'HEAD'),
         'status': git('status', '--porcelain'),
         'refs': git('show-ref'),
-        'reachable_commits': git('rev-list', '--all', '--count'),
+        'reachable_commits': git('rev-list', '--count', history_ref),
         'python': sys.version,
         'gitleaks': subprocess.check_output([gitleaks, 'version']).decode().strip(),
         'bandit': subprocess.check_output([sys.executable, '-m', 'bandit', '--version']).decode().strip(),
@@ -63,22 +66,30 @@ def main():
 
     run('bandit', [sys.executable, '-m', 'bandit', '-r', 'product/src', 'product/migrations',
                    '-c', 'security/s09/bandit.yaml', '-f', 'json', '-o', str(output / 'bandit.json')])
-    common = ['--redact=100', '--no-banner', '--report-format=json']
-    run('gitleaks-history', [gitleaks, 'git', '.', '--log-opts=--all --full-history',
-                            *common, '--report-path=' + str(output / 'gitleaks-history.json')])
+    if ci_run and json.loads((output / 'bandit.json').read_text(encoding='utf-8'))['errors']:
+        raise RuntimeError('Bandit skipped files due to scan errors; see bandit.json')
+
+    common = ['--redact=100', '--no-banner', '--report-format=json',
+              f'--exit-code={gitleaks_finding_code}']
+    allowed_gitleaks = (0, gitleaks_finding_code)
+    run('gitleaks-history', [gitleaks, 'git', '.', f'--log-opts=--full-history {history_ref}',
+                            *common, '--report-path=' + str(output / 'gitleaks-history.json')],
+        allowed=allowed_gitleaks)
     with tempfile.TemporaryDirectory(prefix='ava-s09-') as snapshot:
         for name in manifest:
             destination = Path(snapshot) / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
         run('gitleaks-files', [gitleaks, 'dir', snapshot, *common,
-                              '--report-path=' + str(output / 'gitleaks-files.json')])
-    test_code = 'import pytest; raise SystemExit(pytest.main(["--tb=short", "--junitxml=' + (
-        output / 'tests.xml'
-    ).as_posix() + '"]))'
-    if args.dll_dir:
-        test_code = 'import os; dll = os.add_dll_directory(' + repr(args.dll_dir) + '); ' + test_code
-    run('tests', [sys.executable, '-c', test_code], allowed=(0,), cwd=ROOT / 'product')
+                              '--report-path=' + str(output / 'gitleaks-files.json')],
+            allowed=allowed_gitleaks)
+    if not ci_run:
+        test_code = 'import pytest; raise SystemExit(pytest.main(["--tb=short", "--junitxml=' + (
+            output / 'tests.xml'
+        ).as_posix() + '"]))'
+        if args.dll_dir:
+            test_code = 'import os; dll = os.add_dll_directory(' + repr(args.dll_dir) + '); ' + test_code
+        run('tests', [sys.executable, '-c', test_code], allowed=(0,), cwd=ROOT / 'product')
     (output / 'environment.txt').write_text(
         '\n'.join(sorted(f'{d.metadata["Name"]}=={d.version}' for d in distributions())) + '\n',
         encoding='utf-8',
