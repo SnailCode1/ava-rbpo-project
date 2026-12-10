@@ -1,15 +1,37 @@
-# Индекс свидетельств к S13
+# Индекс свидетельств ЭК3
 
-Проверенная версия продукта — [`4574b194015bdbdb43e84c9bc660fe567dd712a4`](https://github.com/SnailCode1/ava-rbpo-project/commit/4574b194015bdbdb43e84c9bc660fe567dd712a4).
-Это черновик индекса перед выбором версии на выпуск. Запуски GitHub Actions от 10 декабря
+## Проверенный кандидат
+
+Прогоны от 10 декабря 2026 года выполнены на
+[`ace9e20692f346501cb76c00155f5b56dbf72912`](https://github.com/SnailCode1/ava-rbpo-project/commit/ace9e20692f346501cb76c00155f5b56dbf72912).
+Compose, S11 и S12 используют [Dockerfile продукта](./product/Dockerfile) и
+собирают отдельные образы. Сдаваемый снимок включает последующее обновление
+Markdown с результатами. Код, тесты, Dockerfile, Compose и workflow совпадают
+с проверенным коммитом. [Решение о выпуске](./RELEASE_DECISION.md)
+
+| Проверка | Результат и идентификатор | Первичные материалы |
+| --- | --- | --- |
+| Сборка, pytest и Compose | 46 тестов прошли без пропусков, включая PostgreSQL и расширенный тест SR-03. Liveness и readiness вернули HTTP 200. Образ `sha256:947f38ab1d1dd650543fd0f7889735a2714a565f87ad2aec735fcf69d9a7a172`. | [Прогон](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413582), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413582/artifacts/16392337912) с `checked_commit.txt`, `pytest.xml`, `app-image.txt` и HTTP-ответами |
+| S09. SAST и поиск секретов | Bandit выдал 2 предупреждения B105. Gitleaks зафиксировал 74 совпадения в файлах и 91 в истории. Значения замаскированы. | [Прогон](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523475835), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523475835/artifacts/16393382086) с `run-info.json`, `bandit.json`, `gitleaks-files.json` и `gitleaks-history.json), [разбор](./FINDINGS.md#результаты-на-кандидате-ace9e20) |
+| S11. SBOM, SCA и сканирование образа | В SCA Python-зависимостей 0 записей. Сканирование образа выявило 341 системную запись и 3 сигнала о setuptools. Проверка SBOM содержит 31 системную запись. В образе прошли 46 тестов с PostgreSQL. Образ `sha256:5dc950d732090aefee2857cbcd7df8cf67ca594c342725efa7975bb77f3d0c53`. | [Прогон](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413737), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413737/artifacts/16393965744) с `run-info.json`, `image.cdx.json`, `sca.json`, `image-scan.json`, `sbom-sca.json` и `tests.xml`, [разбор](./FINDINGS.md#результаты-на-кандидате-ace9e20) |
+| S12. Пассивный DAST | Шесть GET-маршрутов проверены анонимно, под клиентом, сотрудником и администратором. Во всех 26 записанных ответах есть `nosniff`. Четыре отчёта ZAP содержат 0 предупреждений. Образ `sha256:5232ec6f0b44c4bb5fc46308a6145582af8f4ce3e15c1be1e1c5665291b4757d`. | [Прогон](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413657), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48523413657/artifacts/16393832165) с `run-info.json`, `http.json` и четырьмя отчётами ZAP |
+
+Срок хранения артефактов S09, S11 и S12 истекает 9 января 2027 года.
+Артефакт сборки доступен до 10 марта 2027 года. Маршрут воспроизведения
+проверок указан в [решении о выпуске](./RELEASE_DECISION.md#воспроизведение).
+
+## Исторический прогон на 4574b19
+
+Проверена версия продукта [`4574b194015bdbdb43e84c9bc660fe567dd712a4`](https://github.com/SnailCode1/ava-rbpo-project/commit/4574b194015bdbdb43e84c9bc660fe567dd712a4).
+На этой версии подготовили черновик индекса перед выбором кандидата. Запуски GitHub Actions от 10 декабря
 2026 года используют один коммит и [один Dockerfile](./product/Dockerfile). Каждый
 запуск собирает свой образ. ID ниже позволяют связать выводы с конкретной сборкой.
 
 | Проверка | Результат и границы | Первичные материалы |
 | --- | --- | --- |
-| Сборка, pytest и запуск Compose | 46 тестов прошли, включая проверки PostgreSQL. `/api/v1/health/live` и `/api/v1/health/ready` вернули HTTP 200. Образ Compose — `sha256:e4386c59d895bba047b809b41fc07edd8c1f222523b790fca10bdb2606848d8d`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294/artifacts/16382716460) с `checked_commit.txt`, `pytest.xml`, `app-image.txt` и HTTP-ответами |
-| S11. SBOM, SCA и сканирование образа | В SCA Python-зависимостей 0 записей. В отчёте Trivy по образу 341 системная запись и 3 записи для setuptools. В отдельной проверке SBOM 31 системная запись. В самом образе прошли 46 тестов. Образ — `sha256:a7f7c927ca16a740b04d6545fd847b97ec4c38db37d65989b462f209b6c2ca12`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253/artifacts/16381274299) с `run-info.json`, `image.cdx.json`, `sca.json`, `image-scan.json`, `sbom-sca.json` и `tests.xml`, [решения по находкам](./FINDINGS.md#результаты-на-версии-4574b19) |
-| S12. Пассивный DAST | Шесть GET-маршрутов проверены без входа и с ролями клиента, сотрудника и администратора. ZAP не выдал предупреждений в четырёх проходах. `nosniff` есть во всех 26 записанных HTTP-ответах. Образ — `sha256:15a4b34dea219e5457dd45a85b7634e8833618c1f764816dc764f87a8bb8a21e`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311/artifacts/16383970219) с `run-info.json`, `http.json` и четырьмя отчётами ZAP, [F-S12-01](./FINDINGS.md#f-s12-01-отсутствовал-nosniff-у-приложения-клуба) |
+| Сборка, pytest и запуск Compose | 46 тестов прошли, включая проверки PostgreSQL. `/api/v1/health/live` и `/api/v1/health/ready` вернули HTTP 200. Стенд Compose использовал образ `sha256:e4386c59d895bba047b809b41fc07edd8c1f222523b790fca10bdb2606848d8d`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588294/artifacts/16382716460) с `checked_commit.txt`, `pytest.xml`, `app-image.txt` и HTTP-ответами |
+| S11. SBOM, SCA и сканирование образа | В SCA Python-зависимостей 0 записей. В отчёте Trivy по образу 341 системная запись и 3 записи для setuptools. В отдельной проверке SBOM 31 системная запись. В самом образе прошли 46 тестов. Образ `sha256:a7f7c927ca16a740b04d6545fd847b97ec4c38db37d65989b462f209b6c2ca12`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588253/artifacts/16381274299) с `run-info.json`, `image.cdx.json`, `sca.json`, `image-scan.json`, `sbom-sca.json` и `tests.xml`, [решения по находкам](./FINDINGS.md#результаты-на-версии-4574b19) |
+| S12. Пассивный DAST | Шесть GET-маршрутов проверены без входа и с ролями клиента, сотрудника и администратора. ZAP не выдал предупреждений в четырёх проходах. `nosniff` есть во всех 26 записанных HTTP-ответах. Образ `sha256:15a4b34dea219e5457dd45a85b7634e8833618c1f764816dc764f87a8bb8a21e`. | [Запуск](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311), [артефакт](https://github.com/SnailCode1/ava-rbpo-project/actions/runs/48504588311/artifacts/16383970219) с `run-info.json`, `http.json` и четырьмя отчётами ZAP, [F-S12-01](./FINDINGS.md#f-s12-01-отсутствовал-nosniff-у-приложения-клуба) |
 | SAST и поиск секретов | Последние сохранённые результаты относятся к прежней проверке S12 на базе `8ab623b`. В её области Bandit выдал два сигнала B105, Gitleaks не нашёл совпадений. Для `4574b19` повтор этих проверок не зафиксирован. | [Версия и команды](./security/s12/evidence/integrated/run-info.json), [Bandit](./security/s12/evidence/integrated/bandit.json), [Gitleaks по файлам](./security/s12/evidence/integrated/secrets-files.json) и [истории](./security/s12/evidence/integrated/secrets-history.json), [решения S09](./FINDINGS.md#f-s09-01-ключ-для-локальной-разработки) |
 
 Ссылки на артефакты S11 и S12 действуют до 9 января 2027 года.
@@ -21,8 +43,8 @@
 
 Идентификаторы соответствуют [модели угроз](./THREAT_MODEL.md),
 [требованиям](./SECURITY_REQUIREMENTS.md) и [решениям](./SECURITY_SOLUTIONS.md).
-Прогон сборки и pytest выше относится к версии `4574b19`. Расширенная
-проверка истории посещений выполнена отдельно на `15eac97`.
+Тесты ниже входят в прогон pytest на `ace9e20`. Первичная ручная
+проверка S07 и локальный повтор SR-03 приведены с исходными SHA.
 
 | Угроза, требование, решение | Проверенный сценарий | Свидетельство |
 | --- | --- | --- |
